@@ -76,7 +76,7 @@ const faqs: Faq[] = [
 ];
 ---
 <Base
-  title="Flywheel · Marketing built by an integrator, for integrators"
+  title="Flywheel · Take back your front door"
   description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Monday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything and data in your own name."
   faqs={faqs}
   cta={false}
@@ -84,8 +84,9 @@ const faqs: Faq[] = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Marketing built by an integrator, for integrators.</h1>
-        <p class="lede">Flywheel started inside Livewire, a Richmond integration firm, to fix our own marketing. Every Monday you get your real numbers, one next step for each and post ideas from your own jobs. You approve everything. You own the data.</p>
+        <p class="eyebrow">Marketing built by an integrator, for integrators.</p>
+        <h1>Take back your front door.</h1>
+        <p class="lede">Your website, your Google listing and your social pages are your front door. An agency holds the keys, and you can’t see who walked in. Flywheel gives the keys back: your data in your name, your crew’s real work and a Monday look at who knocked.</p>
         <div class="actions">
           <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
           <a class="btn quiet" href="/how-it-works/">See a real brief</a>
@@ -244,8 +245,9 @@ const faqs: Faq[] = [
 <style>
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 7vw, 96px); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero h1 { font-size: clamp(2.8rem, 6vw, 4.75rem); max-width: 14ch; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); max-width: 11.5ch; }
   .hero .lede { margin-top: 28px; }
+  .eyebrow { font-family: var(--head); font-style: italic; font-weight: 600; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--oxblood); margin: 0 0 18px; }
   .hero-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; }
