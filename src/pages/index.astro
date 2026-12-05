@@ -85,7 +85,7 @@ const faqs: Faq[] = [
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Marketing built by an integrator, for integrators.</p>
-        <h1>Take back your front door.</h1>
+        <h1>Take back <span class="nb">your front door.</span></h1>
         <p class="lede">Your website, your Google listing and your social pages are your front door. An agency holds the keys, and you can’t see who walked in. Flywheel gives the keys back: your data in your name, your crew’s real work and a Monday look at who knocked.</p>
         <div class="actions">
           <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
@@ -245,8 +245,9 @@ const faqs: Faq[] = [
 <style>
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 7vw, 96px); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); max-width: 11.5ch; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); max-width: none; }
   .hero .lede { margin-top: 28px; }
+  .hero h1 .nb { white-space: nowrap; }
   .eyebrow { font-family: var(--head); font-style: italic; font-weight: 600; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--oxblood); margin: 0 0 18px; }
   .hero-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
   @media (max-width: 860px) {
