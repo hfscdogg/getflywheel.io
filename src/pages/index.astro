@@ -17,6 +17,18 @@ const agencyPains = [
   'When the numbers drop, it’s the algorithm.',
 ];
 
+const wont = [
+  'Sell a million-dollar job from a post.',
+  'Replace the walkthrough, the handshake or a good referral.',
+  'Make up for a bad install.',
+];
+
+const will = [
+  'Help you pass the gut check when someone looks you up.',
+  'Show real jobs, a real crew and recent reviews, kept fresh every week.',
+  'Tell you every Monday what’s working, in plain numbers.',
+];
+
 const weekly = [
   { t: 'A Monday brief in plain English.', p: 'Your real numbers from Google, your calls and your forms, next to last week’s. Every number comes with one next step. No 20-page deck.' },
   { t: 'Post ideas from your own jobs.', p: 'Ideas and drafts start from your projects and your photos, not stock. A draft is a starting point. You edit it, and it learns from your edits.' },
@@ -102,8 +114,30 @@ const faqs: Faq[] = [
     </div>
   </section>
 
+  <!-- The plain truth -->
+  <section class="band truth">
+    <div class="wrap">
+      <div class="intro wide">
+        <p class="kicker">Here’s the deal.</p>
+        <h2>Big jobs are won face to face. Marketing gets you the meeting.</h2>
+        <p class="lede">Integration is a show-your-face business. Nobody hires you for a million-dollar job because of an Instagram post. They hire you because they met you, trusted you and saw your work.</p>
+        <p class="measure">So what is marketing for? It’s the gut check. Before a homeowner or a builder calls, they look you up. They want real jobs, a real crew and recent reviews from people nearby. If what they find is stale or generic, the phone doesn’t ring. Flywheel keeps that gut check fresh every week. You still close the deal.</p>
+      </div>
+      <div class="stakes">
+        <div>
+          <h3 class="lose">What marketing won’t do</h3>
+          <ul>{wont.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="win">What it will do</h3>
+          <ul>{will.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- What you get -->
-  <section class="band">
+  <section class="bone band">
     <div class="wrap">
       <div class="intro">
         <h2>Four things, every week.</h2>
@@ -240,6 +274,17 @@ const faqs: Faq[] = [
     .compare td:nth-of-type(2)::before { content: 'Flywheel'; color: var(--yellow); opacity: 1; }
   }
 
+  .intro.wide { max-width: 820px; }
+  .kicker { font-family: var(--head); font-style: italic; font-weight: 600; font-size: 1.35rem; color: var(--oxblood); margin: 0 0 12px; }
+  .truth .intro .lede { margin-top: 24px; max-width: 52ch; color: var(--ink); font-size: clamp(1.15rem, 1.6vw, 1.3rem); }
+  .truth .measure { margin-top: 16px; color: var(--ink-soft); font-size: 1.1rem; }
+  .stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+  .stakes h3 { padding-bottom: 14px; border-bottom: 2px solid currentColor; }
+  .lose { color: var(--oxblood); }
+  .win { color: var(--slate); }
+  .stakes ul { list-style: none; margin: 0; padding: 0; }
+  .stakes li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 1.1rem; }
+  @media (max-width: 760px) { .stakes { grid-template-columns: 1fr; } }
   .straight .lede { margin-top: 20px; max-width: 56ch; }
   .closing .lede { margin-top: 20px; max-width: 48ch; }
 </style>
