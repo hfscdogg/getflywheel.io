@@ -1,0 +1,54 @@
+---
+// Flywheel Consulting (Dec 2026): one-off projects kept off the subscription so joining stays simple.
+// Prices are not published yet.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { TOOLS } from '../site';
+
+const projects = [
+  { t: 'An AI-enabled website', p: 'Your site updates itself from the same weekly recommendations, so you never have to mess with it again.' },
+  { t: 'Your own data warehouse', p: 'Your CRM, accounting, call tracking and Google data in one place, in your firm’s name.' },
+  { t: 'Custom reports and hookups', p: 'Connect the systems you run and get the answers the Monday brief doesn’t cover.' },
+];
+---
+<Base
+  title="Consulting"
+  description="Flywheel Consulting does one-off projects for integration firms: AI-enabled websites, data warehouses in the firm's name, custom reports, and the Lifecycle, Permit Miner and Intel Engine tools."
+  crumbs={[{ name: 'Consulting', url: '/consulting/' }]}
+  cta={false}
+>
+  <PageHero crumb="Consulting" title="One-off builds. Kept off the subscription." lede="The subscription never needs any of this. When you want more, it’s a separate project with its own price. Ask Henry." />
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <ol class="grid">{projects.map((p) => <li><h3>{p.t}</h3><p>{p.p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="bone band">
+    <div class="wrap">
+      <p class="eyebrow">Tools built at Livewire</p>
+      <h2 class="h">Tools we built for our own shop first.</h2>
+      <ol class="grid">{TOOLS.map((t) => <li><h3>{t.name}</h3><p>{t.line}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="yellow band tight">
+    <div class="wrap">
+      <h2 class="h">Priced per project.</h2>
+      <p class="lede ink">Tell Henry what you want built. He’ll tell you straight whether you need it.</p>
+      <div class="actions"><a class="btn" href="/apply/" data-track="cta_click" data-label="Talk to Henry (consulting)">Talk to Henry</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h { margin-bottom: clamp(32px, 4vw, 48px); max-width: 18ch; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .grid li { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .grid h3 { margin-bottom: 10px; }
+  .grid p { color: var(--mute); margin: 0; }
+  .ink { color: var(--ink); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

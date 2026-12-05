@@ -1,69 +1,92 @@
 ---
+// How it works, MVP (Dec 2026): a subscription the firm joins by granting access, the way it would an agency.
+// The sample brief is an example layout, labeled as such, with no real firm's numbers.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FaqList from '../components/FaqList.astro';
 import type { Faq } from '../schema';
 
-const onboarding = [
-  { when: 'Week 1', t: 'Business brief', p: 'Thirty minutes on the work you want, the markets you serve, the brands you sell and the jobs you turn down. Every AI employee reads it before it does anything for you. If you don’t know an answer, leave it blank and we’ll find out.' },
-  { when: 'Week 1', t: 'Your warehouse', p: 'We create a secure data warehouse in your firm’s name, in your own cloud account. It pulls from the systems you already run: QuickBooks, your CRM and ticketing, Google Analytics and Search Console.' },
-  { when: 'Week 2', t: 'One login', p: 'You give Flywheel a single read-only login. That’s all the access we have, and you can revoke it in one click.' },
-  { when: 'Week 2', t: 'Baseline', p: 'Before an AI employee touches anything, we record where its number stands today, so the 90-day probation is measured against something real.' },
-  { when: 'Week 3', t: 'First day on the job', p: 'Your new hire is introduced to the team by name, gets a manager on your staff and starts posting its work where your team already talks, by text or in Slack.' },
-  { when: 'Every week', t: 'A brief and an approver', p: 'Each seat sends a weekly brief: what it did, what it recommends and what it needs. A named person on your team approves anything before it goes out.' },
+const start = [
+  { t: 'A 30-minute call.', p: 'The work you want, the towns you serve, the brands you sell and the jobs you turn down.' },
+  { t: 'Give us access.', p: 'Add Flywheel to Google Analytics, Search Console and your Google Business Profile, the same way you would an agency. We send a short checklist. That’s most of the work on your end.' },
+  { t: 'Your first Monday brief.', p: 'Real numbers, one next step for each and post ideas from your own jobs.' },
 ];
 
-const trust = [
-  { t: 'You own it', p: 'The warehouse is in your firm’s name from day one, in your own cloud account.' },
-  { t: 'One login', p: 'You issue it to us. Our access is read-only by role, not by promise.' },
-  { t: 'One click to leave', p: 'Revoke the login and we’re out. Nothing was copied out, so there’s nothing to ask for back.' },
-  { t: 'Sharing is opt-in', p: 'You choose, seat by seat, whether to share patterns with the network. Shared numbers are never cut thin enough to identify a member.' },
+const week = [
+  { who: 'Any day', t: 'Your crew texts in photos.', p: 'Phone photos and short clips from the job. One line about it is plenty.' },
+  { who: 'Same week', t: 'Flywheel drafts the posts.', p: 'Built around what’s in the shot. No made-up details, no stock rooms.' },
+  { who: 'When it suits you', t: 'You approve, edit or say no.', p: 'Nothing goes out without the owner’s yes. Your edits teach it how you talk.' },
+  { who: 'Every Monday', t: 'The brief.', p: 'Calls, forms and searches next to last week, one next step each and the site fixes with the exact words.' },
+];
+
+const asks = [
+  'Logins in week one',
+  'One person who approves drafts within 2 business days',
+  'At least 5 real job photos a week',
+  'A 15-minute feedback call each quarter',
 ];
 
 const faqs: Faq[] = [
-  { q: 'How long does it take to get started?', a: 'Most firms have their warehouse, login and baseline in place within two weeks, and their first AI employee working in week three. The business brief takes about 30 minutes.' },
-  { q: 'Does an AI employee ever act without approval?', a: 'No. Every seat sends its work to a named approver on your team. Nothing is posted, sent or changed without a person saying yes.' },
-  { q: 'Can other members see my data?', a: 'No. Each firm runs separately with its own warehouse and its own login, and nothing in Flywheel can open two firms at once. Only anonymized patterns go to the network, and only after a person approves them.' },
-  { q: 'What systems does Flywheel work with?', a: 'The tools integrators already run, including QuickBooks, common CRMs, ticketing and remote monitoring, Google Analytics, Google Ads, Search Console and call tracking. When Flywheel builds a connector for one member, every member on that tool gets it.' },
+  { q: 'Do I need new software?', a: 'No. Your crew texts photos. You approve drafts from your phone. The brief arrives on Monday.' },
+  { q: 'Will you change my website?', a: 'No. The brief recommends fixes with the exact words. Your web person makes them, and we check the live site and tell you it worked.' },
+  { q: 'Who can see my data?', a: 'Flywheel reads your accounts through the access you grant, and its software uses that to write your brief and your drafts. The access shows up in your own accounts, and you can remove it any time.' },
+  { q: 'What if a week is bad?', a: 'The brief says so, and says what to try next. Bad weeks are part of the point.' },
 ];
 ---
-<Base title="How it works" description="How a custom integration firm gets started with Flywheel: a business brief, a data warehouse in your name, one login, a measured baseline and AI staff that report to a person on your team." crumbs={[{ name: 'How it works', url: '/how-it-works/' }]} faqs={faqs}>
-  <PageHero crumb="How it works" title="Three weeks from brief to first day on the job." lede="No software to build or host. You keep the data, the customers and the final say." />
+<Base
+  title="How it works"
+  description="How Flywheel works: a 30-minute call, access to your Google accounts the way you'd give an agency, then a plain-English brief every Monday and posts drafted from your crew's job photos for you to approve."
+  crumbs={[{ name: 'How it works', url: '/how-it-works/' }]}
+  faqs={faqs}
+  cta={false}
+>
+  <PageHero crumb="How it works" title="Join like you’d hire an agency. Minus the agency." lede="You give us access the way you would an agency. Then your crew snaps photos, we write, you tap yes and every Monday you see who knocked." />
 
   <section class="band">
     <div class="wrap">
-      <div class="intro">
-        <h2>Onboarding</h2>
-        <p>The same onboarding Livewire went through as client zero, tightened with each founding firm.</p>
-      </div>
-      <ol class="timeline">
-        {onboarding.map((r) => <li><span class="when">{r.when}</span><h3>{r.t}</h3><p>{r.p}</p></li>)}
-      </ol>
+      <p class="eyebrow">Getting started</p>
+      <h2 class="h">Three steps. Most of them are ours.</h2>
+      <ol class="steps">{start.map((s) => <li><h3>{s.t}</h3><p>{s.p}</p></li>)}</ol>
     </div>
   </section>
 
-  <section class="bone band" id="trust">
+  <section class="bone band">
     <div class="wrap">
-      <div class="intro">
-        <h2>Your records never leave your warehouse.</h2>
-        <p>Flywheel works like a franchise kitchen. We write one recipe book. Each firm cooks at its own station with its own ingredients. When the recipe improves, every station gets it, and no station can reach into another’s pantry.</p>
-      </div>
-      <div class="items">
-        {trust.map((t) => <div><h3>{t.t}</h3><p>{t.p}</p></div>)}
-      </div>
+      <p class="eyebrow">A normal week</p>
+      <h2 class="h">Your crew snaps. We write. <span class="accent">You tap yes.</span></h2>
+      <ol class="week">{week.map((w) => <li><p class="who">{w.who}</p><h3>{w.t}</h3><p>{w.p}</p></li>)}</ol>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band" id="brief">
+    <div class="wrap brief-grid">
+      <div>
+        <p class="eyebrow">The Monday brief</p>
+        <h2 class="h">Plain English. Real numbers. One next step each.</h2>
+        <p class="lede">Written for the owner, not the marketer. Short enough to read in the truck. The details sit underneath for whoever wants them.</p>
+      </div>
+      <figure class="sample">
+        <p class="bk">Example layout · not a real firm’s numbers</p>
+        <p class="title">Who knocked this week</p>
+        <dl>
+          <div><dt>Calls from Google</dt><dd>12 <span>last week 9</span></dd></div>
+          <div class="nx">Next step: two missed calls Tuesday. Call them back today.</div>
+          <div><dt>Website forms</dt><dd>4 <span>last week 5</span></dd></div>
+          <div class="nx">Next step: reply to the two open forms by noon.</div>
+          <div><dt>Searches that found you</dt><dd>310 <span>last week 280</span></dd></div>
+          <div class="nx">Next step: add the line below to your home theater page. Send it to your web person.</div>
+        </dl>
+        <p class="ideas"><b>3 post ideas</b> from this week’s job photos are waiting for your okay.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="dark-band band">
     <div class="wrap">
-      <div class="intro">
-        <h2>Lease it or own it.</h2>
-      </div>
-      <div class="items">
-        <div><h3>Lease</h3><p>We staff it and run it, month to month. When the playbook improves, your seats get the update without anyone on your team lifting a finger.</p></div>
-        <div><h3>Build</h3><p>You own it outright and we hand over the keys. For firms with their own technical people who want the AI staff running entirely in-house.</p></div>
-      </div>
-      <p class="after"><a class="more" href="/pricing/">See pricing</a></p>
+      <p class="eyebrow">What we ask of you</p>
+      <h2 class="h">Membership works because both sides show up.</h2>
+      <ul class="asks">{asks.map((a) => <li>{a}</li>)}</ul>
+      <p class="after"><a class="more" href="/pricing/">The full deal, both ways, is on the pricing page</a></p>
     </div>
   </section>
 
@@ -71,11 +94,31 @@ const faqs: Faq[] = [
 </Base>
 
 <style>
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li { display: grid; grid-template-columns: 140px minmax(0, 4fr) minmax(0, 7fr); gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--rule); align-items: baseline; }
-  .timeline li:last-child { border-bottom: 1px solid var(--rule); }
-  .when { font-weight: 600; color: var(--slate); }
-  .timeline p { margin: 0; color: var(--ink-soft); }
-  @media (max-width: 760px) { .timeline li { grid-template-columns: 1fr; } }
-  .after { margin: 32px 0 0; }
+  .h { margin-bottom: clamp(32px, 4vw, 48px); max-width: 18ch; }
+  .who { font-family: var(--mono); font-size: .8rem; color: var(--amber-deep); margin: 0 0 10px; }
+  .week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .week li { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .week h3 { margin-bottom: 8px; }
+  .week p:last-child { color: var(--mute); margin: 0; }
+  .brief-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .sample { margin: 0; background: var(--ink); color: #d6d5d0; padding: clamp(24px, 3vw, 36px); }
+  .bk { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); margin: 0 0 10px; }
+  .title { font-family: var(--head); font-weight: 800; font-size: 1.6rem; color: var(--white); margin: 0 0 16px; letter-spacing: -0.02em; }
+  .sample dl { margin: 0; }
+  .sample dl > div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #333; padding: 10px 0; }
+  .sample dt { color: var(--white); }
+  .sample dd { margin: 0; font-family: var(--head); font-weight: 800; color: var(--yellow); }
+  .sample dd span { font-family: var(--body); font-weight: 400; font-size: .8rem; color: #8f8e89; margin-left: 8px; }
+  .sample .nx { display: block; border-top: 0; padding: 0 0 10px 14px; font-size: .9rem; color: #bdbcb7; }
+  .ideas { margin: 16px 0 0; border-top: 1px solid #333; padding-top: 12px; }
+  .ideas b { color: var(--white); }
+  .dark-band { background: var(--ink); color: #bdbcb7; }
+  .dark-band h2 { color: var(--white); }
+  .dark-band .eyebrow { color: var(--yellow); }
+  .asks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .asks li { border-top: 2px solid var(--yellow); padding-top: 16px; color: var(--white); font-family: var(--head); font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
+  .after { margin: 40px 0 0; }
+  .dark-band .more { color: var(--white); }
+  @media (max-width: 960px) { .week, .asks { grid-template-columns: 1fr 1fr; } .brief-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .week, .asks { grid-template-columns: 1fr; } }
 </style>

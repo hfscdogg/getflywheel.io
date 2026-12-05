@@ -1,13 +1,28 @@
 ---
-// Home, anti-agency draft (Dec 2026). Story: marketing built by an integrator, for integrators.
-// Problem (the outsider agency) → guide (Livewire, an integrator) → what you get every week →
-// your crew is the content team (real jobs, not AI slop) → agency vs. Flywheel → straight talk → three steps → call.
-// Copy rules: no claim that posts are great, no claim that data never leaves, no unchecked numbers.
+// Home, light design (Dec 2026). Follows Henry's Paper file "Anti-agency homepage" (export v4).
+// Order: hero and the three front doors → how it works → the flywheel loop → the quiet parts →
+// here's the deal → your crew is the content team → your website → agency vs. Flywheel → consulting →
+// pricing → questions → closing call.
+// Copy rules: no claim that posts are great, no claim that data never leaves, no unchecked numbers,
+// no term length until Henry sets it. Photo slots use Livewire's own photos from the repo.
 import Base from '../layouts/Base.astro';
 import FaqList from '../components/FaqList.astro';
 import type { Faq } from '../schema';
 
 const talkUrl = '/apply/';
+
+const doors = [
+  { n: 'Door 1', t: 'Your website', agency: 'holds the login.', fw: 'you hold the key.' },
+  { n: 'Door 2', t: 'Your Google listing', agency: 'posts when it remembers.', fw: 'fresh every week.' },
+  { n: 'Door 3', t: 'Your social', agency: 'stock rooms.', fw: 'your crew’s real jobs.' },
+];
+
+const how = [
+  { who: '01 · Your installer', t: 'Snaps a photo. Texts it in.', p: 'From the truck, by text or email. One line about the job is plenty.' },
+  { who: '02 · Flywheel', t: 'Writes the post.', p: 'Built around what’s in the shot. No made-up details, no stock rooms.' },
+  { who: '03 · You', t: 'Tap yes.', p: 'Approve, edit or say no. Nothing goes out without the owner.' },
+  { who: '04 · Every Monday', t: 'It posts. The brief shows who knocked.', p: 'Calls, forms and searches next to last week, with one next step each.' },
+];
 
 const quietParts = [
   { t: 'Sold by a senior. Handed to a junior.', p: 'The sharp person on the sales call is not the person writing your posts.' },
@@ -19,34 +34,17 @@ const quietParts = [
   { t: 'Your posts are a dentist’s posts.', p: 'Same template for the dentist, the roofer and you. Swap the logo, ship it.' },
   { t: 'Your best leads aren’t for sale.', p: 'They come from builders, designers and past clients. No agency can buy you that.' },
   { t: 'Posting more is not a strategy.', p: 'One real photo from a real job beats ten stock graphics.' },
-  { t: 'They’ll arm the shop across town.', p: 'They sell you a 10-foot wall. Then they sell your competitor an 11-foot ladder. Google cashes both checks.' },
-];
-
-const instead = [
-  { t: 'Your accounts stay yours.', p: 'Your Google and social accounts stay in your name. Flywheel gets access, never ownership. Remove it any time.' },
-  { t: 'One integrator per market.', p: 'We won’t work for your competitor across town. Ever.' },
-  { t: 'AI drafts. Your team approves.', p: 'We say it out loud. Nothing goes out without the owner’s yes.' },
-  { t: 'Real numbers, every Monday.', p: 'Calls, forms and searches. Not impressions.' },
-  { t: 'We’ll tell you when marketing isn’t the problem.', p: 'Sometimes it’s the phone that nobody answers or the quote that went out late. The brief says so.' },
 ];
 
 const wont = [
-  'Sell a million-dollar job from a post.',
-  'Replace the walkthrough, the handshake or a good referral.',
-  'Make up for a bad install.',
+  'Sell a million-dollar job from a post',
+  'Replace the walkthrough, the handshake or a good referral',
+  'Make up for a bad install',
 ];
-
 const will = [
-  'Help you pass the gut check when someone looks you up.',
-  'Show real jobs, a real crew and recent reviews, kept fresh every week.',
-  'Tell you every Monday what’s working, in plain numbers.',
-];
-
-const weekly = [
-  { t: 'A Monday brief in plain English.', p: 'Your real numbers from Google, your calls and your forms, next to last week’s. Every number comes with one next step. No 20-page deck.' },
-  { t: 'Post ideas from your own jobs.', p: 'Ideas and drafts start from your projects and your photos, not stock. A draft is a starting point. You edit it, and it learns from your edits.' },
-  { t: 'Nothing goes out without you.', p: 'The owner approves every post and every site change. Approve, edit or say no in a few taps.' },
-  { t: 'Your accounts, in your name.', p: 'You add Flywheel to your Google accounts the same way you’d add an agency. The logins never change hands. Remove us any time.' },
+  'Help you pass the gut check when someone looks you up',
+  'Show real jobs, a real crew and recent reviews, kept fresh every week',
+  'Tell you every Monday what’s working, in plain numbers',
 ];
 
 const crew = [
@@ -55,28 +53,34 @@ const crew = [
   { t: 'Approved by you.', p: 'Nothing goes out until the owner says yes.' },
 ];
 
+const siteSteps = [
+  { who: '01 · Monday', t: 'The brief names the fix.', p: 'With the exact words to use, so nobody has to guess.' },
+  { who: '02 · Your guy', t: 'Your web person makes it.', p: 'Keep who you have. They get the same list you do.' },
+  { who: '03 · We check', t: 'We tell you it worked.', p: 'We check the live site and say so in next week’s brief.' },
+];
+
 const compare = [
   { row: 'Who built it', agency: 'Marketers', fw: 'An integration firm' },
   { row: 'How you hear from it', agency: 'A monthly deck', fw: 'A Monday brief with one next step per number' },
   { row: 'Where posts come from', agency: 'Stock photos and templates', fw: 'Your crew’s photos from real jobs' },
   { row: 'Who says yes', agency: 'Often nobody asks', fw: 'You approve before anything goes out' },
-  { row: 'Who owns the accounts', agency: 'Often they do', fw: 'You do. We just get access' },
-  { row: 'Who else they work for', agency: 'Maybe the shop across town', fw: 'Never your competitor. One integrator per market' },
+  { row: 'Who holds the keys', agency: 'They do', fw: 'You do. You grant access like you would to an agency, and take it back any time' },
+  { row: 'Who else they work for', agency: 'Your competitor across town', fw: 'Nobody else in your market. One integrator per market' },
   { row: 'When numbers drop', agency: '“The algorithm”', fw: 'The brief says so, and says what to try next' },
 ];
 
-const steps = [
-  { t: 'A 30-minute call.', p: 'The work you want, the towns you serve, the jobs you turn down.' },
-  { t: 'Give us access.', p: 'Add Flywheel to Google Analytics, Search Console and your Google Business Profile, the same way you would an agency. We send a short checklist. That’s most of the work on your end.' },
-  { t: 'Your first Monday brief.', p: 'Real numbers, one next step each, and post ideas from your jobs.' },
+const tiers = [
+  { name: 'Small metro', who: 'Under 500,000 people', price: '$1,495' },
+  { name: 'Most metros', who: 'The middle of the map', price: '$1,995', featured: true },
+  { name: 'Top 25 metros', who: 'The 25 largest US metros', price: '$2,995' },
 ];
 
 const faqs: Faq[] = [
-  { q: 'Is Flywheel an agency?', a: 'No. It’s software built and run by an integration firm. It tells you what’s working and drafts the work. You decide what goes out.' },
-  { q: 'Do I have to fire my web person?', a: 'No. Plenty of firms keep the person who builds their site. The brief gives you both the same list of what to fix.' },
+  { q: 'Is Flywheel an agency?', a: 'No. It’s a subscription built and run by an integration firm. It tells you what’s working and drafts the work. You decide what goes out.' },
+  { q: 'What do I have to do to get started?', a: 'A 30-minute call and a few minutes adding Flywheel to your Google accounts, the same way you’d add an agency. No software to install and nothing to build.' },
+  { q: 'Will you work with my competitor?', a: 'No. We take one integrator per market. Your territory is a 25-mile circle around your shop.' },
+  { q: 'Do I have to fire my web person?', a: 'No. Keep who you have. The brief gives you both the same list of fixes, with the exact words.' },
   { q: 'Who can see my data?', a: 'Flywheel reads your accounts through the access you grant, and its software uses that to write your brief and your drafts. The access shows up in your own accounts, and you can remove it any time.' },
-  { q: 'Will you work with my competitor?', a: 'No. We take one integrator per market.' },
-  { q: 'What do I have to do to get started?', a: 'A 30-minute call and a few minutes adding Flywheel to your Google accounts. No software to install and nothing to build.' },
   { q: 'Will the posts sound like us?', a: 'They start from your jobs and photos, and they get closer as you edit. Early drafts need your hand. We won’t pretend otherwise.' },
 ];
 ---
@@ -86,191 +90,212 @@ const faqs: Faq[] = [
   faqs={faqs}
   cta={false}
 >
+  <!-- Hero -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Marketing built by an integrator, for integrators.</p>
-        <h1>Take back <span class="nb">your front door.</span></h1>
-        <p class="lede">Your website, your Google listing and your social pages are your front door. An agency holds the keys, and you can’t see who walked in. Flywheel gives the keys back: accounts in your name, your crew’s real work and a Monday look at who knocked.</p>
-        <div class="actions">
-          <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
-          <a class="btn quiet" href="/how-it-works/">See a real brief</a>
+    <div class="wrap">
+      <p class="eyebrow">Built inside Livewire · Richmond, VA · Since 1994</p>
+      <h1>Take back <span class="nb">your <span class="accent">front door.</span></span></h1>
+      <div class="hero-grid">
+        <div>
+          <p class="sub">Marketing built by an integrator, for integrators.</p>
+          <p class="lede">Your website, your Google listing and your social are your front door. Agencies hold the keys. <b>Flywheel hands them back.</b> Every Monday you get your real numbers, one next step for each and post ideas from your own jobs. You approve everything. Your accounts stay in your name.</p>
+          <div class="actions">
+            <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
+            <a class="btn quiet" href="/how-it-works/">See a real brief</a>
+          </div>
+          <p class="note">No agency. No account manager. An integrator who still runs it every Monday.</p>
         </div>
+        <figure class="photo hero-photo">
+          <img src="/photos/technician-ceiling.jpg" alt="A technician installing equipment in a ceiling" width="1000" height="550" fetchpriority="high" />
+        </figure>
       </div>
-      <figure class="photo hero-photo">
-        <img src="/photos/technician-ceiling.jpg" alt="A technician installing equipment in a ceiling" width="1000" height="550" fetchpriority="high" />
+      <ol class="doors">
+        {doors.map((d) => <li><p class="eyebrow mute">{d.n}</p><h3>{d.t}</h3><p>Agency: {d.agency} <b>Flywheel: {d.fw}</b></p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="band how" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <div class="how-head">
+        <h2>Your crew snaps.<br />We write.<br /><span class="accent">You tap yes.</span></h2>
+        <p>No new app. No logins to learn. Your techs already take photos on the job. That’s the only thing we ask of them.</p>
+      </div>
+      <ol class="how-steps">
+        <li>
+          <div class="mock">
+            <div class="phone"><span class="to">To: Flywheel</span><span class="shot"></span><span class="bubble">Theater done in Midlothian. Lights up tonight.</span></div>
+          </div>
+          <p class="who">{how[0].who}</p><h3>{how[0].t}</h3><p>{how[0].p}</p>
+        </li>
+        <li>
+          <div class="mock">
+            <div class="draft"><span class="dhead"><i></i>Draft post</span><span class="shot"></span><span class="cap">Lights up for the first time in this Midlothian theater. Our crew wired it start to finish.</span><span class="line"></span><span class="line short"></span></div>
+          </div>
+          <p class="who">{how[1].who}</p><h3>{how[1].t}</h3><p>{how[1].p}</p>
+        </li>
+        <li>
+          <div class="mock">
+            <div class="approve"><span>1 post ready for your okay</span><span class="btns"><b>Approve</b><em>Edit</em><s>No</s></span></div>
+          </div>
+          <p class="who">{how[2].who}</p><h3>{how[2].t}</h3><p>{how[2].p}</p>
+        </li>
+        <li>
+          <div class="mock dark">
+            <div class="brief"><span class="bk">Monday brief</span><strong>Who knocked this week</strong><span class="row">Calls<i style="width:46%"></i></span><span class="row">Forms<i style="width:30%"></i></span><span class="row">Searches<i style="width:64%"></i></span><span class="next">Next step: reply to the two open forms by noon.</span></div>
+          </div>
+          <p class="who">{how[3].who}</p><h3>{how[3].t}</h3><p>{how[3].p}</p>
+        </li>
+      </ol>
+      <p class="mock-note">Example screens. Not real customer data.</p>
+    </div>
+  </section>
+
+  <!-- The flywheel loop -->
+  <section class="bone band loop">
+    <div class="wrap loop-grid">
+      <figure class="loop-art" aria-hidden="true">
+        <svg viewBox="0 0 440 440" role="img">
+          <circle cx="220" cy="220" r="190" fill="none" stroke="#d9d6cf" stroke-width="22" />
+          <path d="M220 30 A190 190 0 0 1 410 220" fill="none" stroke="#ffb000" stroke-width="22" />
+          <polygon points="206,14 232,30 206,46" fill="#151515" />
+          <polygon points="394,206 410,232 426,206" fill="#151515" />
+          <polygon points="234,394 208,410 234,426" fill="#151515" />
+          <polygon points="14,234 30,208 46,234" fill="#151515" />
+        </svg>
+        <span class="tag t1">1. Your crew’s jobs</span>
+        <span class="tag t2">2. Posts + brief</span>
+        <span class="tag t3">3. What worked</span>
+        <span class="tag t4">4. Better ideas next week</span>
+        <span class="center"><em>Every member</em>makes it smarter.</span>
       </figure>
+      <div>
+        <p class="eyebrow">Why it’s called Flywheel</p>
+        <h2>It gets better every week. <span class="accent">So do you.</span></h2>
+        <p class="lede">Every post you approve and every edit you make teaches Flywheel what works for an integrator. Every member’s results do the same. So the ideas in your brief get sharper every Monday, built on what’s working for firms like yours.</p>
+        <p class="callout"><b>Shared lessons, never shared with your rival.</b> One integrator per market, so what you teach it never helps the shop across town.</p>
+      </div>
     </div>
   </section>
 
   <!-- The quiet parts, out loud -->
-  <section class="ink-band band quiet">
+  <section class="dark band quiet">
     <div class="wrap">
-      <div class="intro wide">
-        <p class="kicker yellow-text">You’ve had an agency. You know how it goes.</p>
-        <h2>The quiet parts, said out loud.</h2>
-      </div>
+      <p class="eyebrow">You’ve had an agency. You know how it goes.</p>
+      <h2>The quiet parts, <span class="hi">said out loud.</span></h2>
       <ol class="quiet-list">
-        {quietParts.map((q) => <li><h3>{q.t}</h3><p>{q.p}</p></li>)}
+        {quietParts.map((q, i) => <li><p class="num">{String(i + 1).padStart(2, '0')}</p><h3>{q.t}</h3><p>{q.p}</p></li>)}
       </ol>
-      <p class="aside yellow-text">That isn’t a people problem. It’s an outsider problem.</p>
-    </div>
-  </section>
-
-  <!-- What we do instead -->
-  <section class="bone band tight">
-    <div class="wrap">
-      <div class="intro"><h2>What we do instead.</h2></div>
-      <div class="items">
-        {instead.map((i) => <div><h3>{i.t}</h3><p>{i.p}</p></div>)}
+      <div class="loudest">
+        <div>
+          <p class="num">10 · The loudest one</p>
+          <h3>They sell you a 10‑foot wall. Then they sell your competitor an <span class="hi">11‑foot ladder.</span></h3>
+          <p>Google cashes both checks. Same agency, same town, and they’ll happily arm the shop across the street with what they learned from you.</p>
+        </div>
+        <p class="promise"><span>Flywheel</span>One integrator per market. We won’t work for the shop across town.</p>
       </div>
+      <p class="outsider">That isn’t a people problem. <span class="hi">It’s an outsider problem.</span></p>
     </div>
   </section>
 
-  <!-- The guide -->
-  <section class="yellow band">
-    <div class="wrap pair">
-      <figure class="photo">
-        <img src="/photos/livewire-van.jpg" alt="A Livewire service van parked outside the Livewire office in Richmond" width="1000" height="550" loading="lazy" />
-      </figure>
-      <div>
-        <h2>We’re an integrator first.</h2>
-        <p class="lede ink">Livewire has installed and serviced technology in Richmond since 1994. We built Flywheel to run our own marketing, and we still use it every Monday. Livewire is Flywheel’s first firm. Now a few other integrators use it too.</p>
-        <p class="measure">We know what a truck roll costs. We know a slow January. We built the tool we wanted from our own agency.</p>
-        <a class="more ink-line" href="/about/">Read the Livewire story</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- The plain truth -->
-  <section class="band truth">
+  <!-- Here's the deal -->
+  <section class="band deal">
     <div class="wrap">
-      <div class="intro wide">
-        <p class="kicker">Here’s the deal.</p>
-        <h2>Big jobs are won face to face. Marketing gets you the meeting.</h2>
+      <p class="eyebrow">Here’s the deal</p>
+      <h2>Big jobs are won face to face. <span class="accent">Marketing gets you the meeting.</span></h2>
+      <div class="deal-copy">
         <p class="lede">Integration is a show-your-face business. Nobody hires you for a million-dollar job because of an Instagram post. They hire you because they met you, trusted you and saw your work.</p>
-        <p class="measure">So what is marketing for? It’s the gut check. Before a homeowner or a builder calls, they look you up. They want real jobs, a real crew and recent reviews from people nearby. If what they find is stale or generic, the phone doesn’t ring. Flywheel keeps that gut check fresh every week. You still close the deal.</p>
+        <p>So what is marketing for? It’s the gut check. Before a homeowner or a builder calls, they look you up. They want real jobs, a real crew and recent reviews from people nearby. If what they find is stale or generic, the phone doesn’t ring. Flywheel keeps that gut check fresh every week. <b>You still close the deal.</b></p>
       </div>
-      <div class="stakes">
+      <div class="wontwill">
         <div>
-          <h3 class="lose">What marketing won’t do</h3>
-          <ul>{wont.map((t) => <li>{t}</li>)}</ul>
+          <p class="eyebrow mute">What marketing won’t do</p>
+          <ul class="wont">{wont.map((t) => <li>{t}</li>)}</ul>
         </div>
         <div>
-          <h3 class="win">What it will do</h3>
-          <ul>{will.map((t) => <li>{t}</li>)}</ul>
+          <p class="eyebrow">What it will do</p>
+          <ul class="will">{will.map((t) => <li>{t}</li>)}</ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- What you get -->
-  <section class="bone band">
-    <div class="wrap">
-      <div class="intro">
-        <h2>Four things, every week.</h2>
-      </div>
-      <ol class="cards">
-        {weekly.map((w) => <li><h3>{w.t}</h3><p>{w.p}</p></li>)}
-      </ol>
     </div>
   </section>
 
   <!-- Your crew is the content team -->
-  <section class="ink-band band">
-    <div class="wrap pair">
-      <div>
-        <h2>The best content crew you have already wears a tool belt.</h2>
-        <p class="lede">The internet is filling up with AI slop: stock rooms, made-up stories, posts that could be about any firm in any town. Your installers are the cure. They’re in real homes every day, pulling wire, hanging speakers and turning on the lights for the first time.</p>
-        <p class="measure">They snap the photo or the 10-second clip on the job. Flywheel turns it into a post that says what they did and why it matters. You approve it. The proof is real because the job was real.</p>
-      </div>
+  <section class="bone band crew">
+    <div class="wrap crew-grid">
       <figure class="photo">
-        <img src="/photos/patch-panel.jpg" alt="A rack and patch panel finished by a Livewire technician" width="1024" height="1024" loading="lazy" />
+        <img src="/photos/patch-panel.jpg" alt="A wall plate and patch panel finished on a Livewire job" width="1024" height="1024" loading="lazy" />
       </figure>
-    </div>
-    <div class="wrap">
-      <ol class="steps crew">
-        {crew.map((c) => <li><h3>{c.t}</h3><p>{c.p}</p></li>)}
-      </ol>
-      <p class="aside yellow-text">AI does the typing. Your crew does the work. That’s the difference.</p>
-    </div>
-  </section>
-
-  <!-- Side by side -->
-  <section class="slate band">
-    <div class="wrap">
-      <div class="intro">
-        <h2>An agency vs. Flywheel</h2>
-      </div>
-      <table class="compare">
-        <thead>
-          <tr><th scope="col"><span class="sr">Question</span></th><th scope="col">A typical agency</th><th scope="col">Flywheel</th></tr>
-        </thead>
-        <tbody>
-          {compare.map((c) => <tr><th scope="row">{c.row}</th><td>{c.agency}</td><td class="fw">{c.fw}</td></tr>)}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Straight talk -->
-  <section class="bone band tight">
-    <div class="wrap straight">
-      <h2>We’ll tell you when it isn’t working.</h2>
-      <p class="lede">Early post drafts read too generic. Pilot owners told us so. So drafts now start from your own jobs and photos, and you edit before anything goes out. The brief shows the bad weeks too. That’s the point.</p>
-    </div>
-  </section>
-
-  <!-- Your website: we recommend, you decide -->
-  <section class="band site-rule">
-    <div class="wrap pair">
       <div>
-        <h2>We never touch your website.</h2>
-        <p class="lede">Each Monday the brief recommends site fixes with the exact words to use. Your own web person makes them. Then we check the live site and tell you it worked.</p>
-      </div>
-      <div class="option">
-        <p class="tag">Or, once</p>
-        <h3>We AI-enable your site so you never have to mess with it again.</h3>
-        <p>Your site updates itself from the same weekly recommendations. It’s a one-time Flywheel Consulting project, kept separate so joining stays simple. Price to come.</p>
+        <p class="eyebrow">Your crew is the content team</p>
+        <h2>AI does the typing. <span class="accent">Your crew does the work.</span></h2>
+        <p class="lede">The internet is filling up with AI slop: stock rooms, made-up stories, posts that could be about any firm in any town. Your installers are the cure. They’re in real homes every day, pulling wire, hanging speakers and turning on the lights for the first time.</p>
+        <dl class="crew-rows">{crew.map((c) => <div><dt>{c.t}</dt><dd>{c.p}</dd></div>)}</dl>
+        <p class="proofline">The proof is real because the job was real.</p>
       </div>
     </div>
   </section>
 
-  <!-- Pricing teaser -->
-  <section class="slate band tight">
+  <!-- Your website -->
+  <section class="band site">
     <div class="wrap">
-      <div class="intro">
-        <h2>One integrator per market. Priced by territory.</h2>
-        <p>Your territory is a 25-mile circle around your shop. We turn away every other integrator inside it. It costs us sales, so it costs a bit more. No setup fee.</p>
+      <p class="eyebrow">Your website</p>
+      <div class="site-head">
+        <h2>We never touch <span class="accent">your website.</span></h2>
+        <p>Your site stays yours. We recommend. You decide. Your web person does the work.</p>
+      </div>
+      <div class="site-grid">
+        {siteSteps.map((s) => <div class="step"><p class="who">{s.who}</p><h3>{s.t}</h3><p>{s.p}</p></div>)}
+        <div class="option">
+          <p class="who">Or, once · Flywheel Consulting</p>
+          <h3>We AI-enable your site so you never have to mess with it again.</h3>
+          <p>A one-time project, separate from the subscription. Price to come.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agency vs. Flywheel -->
+  <section class="band tight compare-band">
+    <div class="wrap">
+      <p class="eyebrow">Side by side</p>
+      <h2>An agency vs. Flywheel</h2>
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">A typical agency</th><th scope="col">Flywheel</th></tr></thead>
+        <tbody>{compare.map((c) => <tr><th scope="row">{c.row}</th><td>{c.agency}</td><td class="fw">{c.fw}</td></tr>)}</tbody>
+      </table>
+      <p class="consult-strip"><span>Flywheel Consulting</span>Want your own data warehouse or a custom build? That’s a separate, one-off project. The subscription never needs it. <a href="/consulting/">See consulting</a></p>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="bone band pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <div class="site-head">
+        <h2>One integrator per market. <span class="accent">Priced by territory.</span></h2>
+        <p>Your territory is a 25-mile circle around your shop. While you’re a member, we turn away every other integrator inside it. <b>No setup fee.</b></p>
       </div>
       <ul class="tiers">
-        <li><span>Small metro</span><b>$1,495</b><small>a month</small></li>
-        <li><span>Most metros</span><b>$1,995</b><small>a month</small></li>
-        <li><span>Top 25 metros</span><b>$2,995</b><small>a month</small></li>
+        {tiers.map((t) => <li class:list={{ featured: t.featured }}><h3>{t.name}</h3><p class="who-t">{t.who}</p><p class="price"><b>{t.price}</b> a month</p></li>)}
       </ul>
-      <p class="after"><a class="more" href="/pricing/">What’s included, and the deal both ways</a></p>
-    </div>
-  </section>
-
-  <!-- How it starts -->
-  <section class="band">
-    <div class="wrap">
-      <div class="intro">
-        <h2>Three steps.</h2>
+      <div class="actions">
+        <a class="btn" href={talkUrl} data-track="cta_click" data-label="Check my territory (home)">Check my territory</a>
+        <a class="plain" href="/pricing/">See full pricing</a>
       </div>
-      <ol class="steps">
-        {steps.map((s) => <li><h3>{s.t}</h3><p>{s.p}</p></li>)}
-      </ol>
     </div>
   </section>
 
   <FaqList faqs={faqs} />
 
-  <!-- Closing band -->
-  <section class="yellow band">
-    <div class="wrap closing">
+  <!-- Closing -->
+  <section class="yellow band closing">
+    <div class="wrap">
+      <p class="eyebrow ink">20 minutes with Henry</p>
       <h2>Talk to an integrator, not a sales rep.</h2>
-      <p class="lede ink">20 minutes with Henry. Bring your last agency report and we’ll show you what your Monday brief would say instead.</p>
+      <p class="lede">Bring your last agency report. We’ll show you what your Monday brief would say instead.</p>
       <div class="actions">
         <a class="btn" href={talkUrl} data-track="cta_click" data-label="Book a call (closing band)">Book a call</a>
       </div>
@@ -279,88 +304,169 @@ const faqs: Faq[] = [
 </Base>
 
 <style>
-  .hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 7vw, 96px); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); max-width: none; }
-  .hero .lede { margin-top: 28px; }
-  .hero h1 .nb { white-space: nowrap; }
-  .eyebrow { font-family: var(--head); font-style: italic; font-weight: 600; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--oxblood); margin: 0 0 18px; }
-  .hero-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-photo img { aspect-ratio: 16 / 10; }
-  }
+  b { font-weight: 700; color: var(--ink); }
+  .nb { white-space: nowrap; }
+  @media (max-width: 560px) { .nb { white-space: normal; } }
+  .mute { color: var(--mute); }
+  .who { font-family: var(--mono); font-size: 0.8rem; color: var(--amber-deep); margin: 0 0 10px; }
 
-  .aside { margin: clamp(48px, 6vw, 80px) 0 0; font-family: var(--head); font-style: italic; font-weight: 600; font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.2; max-width: 30ch; color: var(--oxblood); }
+  /* hero */
+  .hero { padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 80px); }
+  .hero h1 { font-size: clamp(3.4rem, 9.6vw, 8.6rem); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
+  .sub { font-family: var(--head); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.12; margin: 0 0 24px; max-width: 22ch; }
+  .hero .lede { max-width: 46ch; color: var(--ink-soft); }
+  .hero .actions { margin-top: 28px; }
+  .note { margin: 20px 0 0; font-size: 0.9rem; color: var(--mute); }
+  .hero-photo img { aspect-ratio: 5 / 3; object-fit: cover; }
+  .doors { list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .doors li { border-top: 2px solid var(--yellow); padding-top: 20px; }
+  .doors h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-bottom: 10px; }
+  .doors p { color: var(--mute); margin: 0; }
+  .doors .eyebrow { margin-bottom: 10px; }
+  @media (max-width: 860px) { .hero-grid, .doors { grid-template-columns: 1fr; } }
 
-  .pair h2 + .lede { margin-top: 20px; }
-  .pair .lede { margin-bottom: 20px; }
-  .ink { color: var(--ink); }
-  .ink-line { text-decoration-color: var(--ink); }
+  /* how */
+  .how { border-top: 1px solid var(--rule); }
+  .how-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+  .how-head p { color: var(--ink-soft); font-size: 1.1rem; margin: 0; }
+  .how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .how-steps h3 { margin-bottom: 8px; }
+  .how-steps p { color: var(--mute); margin: 0; }
+  .how-steps .who { margin-top: 20px; }
+  .mock { aspect-ratio: 1 / 1; background: var(--bone); display: grid; place-items: center; overflow: hidden; font-size: .8rem; }
+  .mock.dark { background: var(--ink); color: var(--white); }
+  .phone { width: 62%; height: 92%; align-self: end; border: 6px solid var(--ink); border-bottom: 0; border-radius: 24px 24px 0 0; background: var(--white); display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+  .phone .to { font-family: var(--mono); font-size: .65rem; text-align: center; color: var(--mute); }
+  .shot { display: block; background: var(--navy); border-radius: 10px; flex: 1; min-height: 60px; }
+  .phone .bubble { background: var(--yellow); border-radius: 10px; padding: 8px; font-size: .72rem; line-height: 1.3; }
+  .draft { width: 78%; background: var(--white); border: 1px solid var(--rule); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .dhead { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .dhead i { width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); display: inline-block; }
+  .draft .shot { border-radius: 0; min-height: 70px; }
+  .cap { font-size: .7rem; line-height: 1.35; }
+  .line { height: 4px; background: var(--rule); }
+  .line.short { width: 60%; }
+  .approve { text-align: center; display: grid; gap: 12px; }
+  .btns { display: flex; gap: 6px; justify-content: center; }
+  .btns b, .btns em, .btns s { font-style: normal; text-decoration: none; padding: 8px 12px; border: 2px solid var(--ink); font-weight: 700; }
+  .btns b { background: var(--ink); color: var(--white); }
+  .btns s { border-color: var(--rule); color: var(--mute); }
+  .brief { width: 82%; display: grid; gap: 8px; }
+  .bk { font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+  .brief strong { font-family: var(--head); font-size: 1.05rem; line-height: 1.1; }
+  .brief .row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #333; padding-top: 6px; color: #bdbcb7; }
+  .brief .row i { height: 6px; background: var(--yellow); display: block; }
+  .brief .next { font-size: .68rem; border-top: 1px solid #333; padding-top: 6px; }
+  .mock-note { margin: 20px 0 0; font-size: .8rem; color: var(--mute); }
+  @media (max-width: 1000px) { .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how-head { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .how-steps { grid-template-columns: 1fr; } }
 
-  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: card; }
-  .cards li { counter-increment: card; border-top: 4px solid var(--ink); padding-top: 20px; }
-  .cards li::before { content: counter(card); display: block; font-family: var(--head); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--slate); margin-bottom: 14px; }
-  .cards h3 { margin-bottom: 10px; }
-  .cards p { margin: 0; color: var(--ink-soft); }
-  @media (max-width: 1080px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  /* loop */
+  .loop-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .loop-art { position: relative; margin: 0; max-width: 460px; }
+  .loop-art svg { width: 100%; height: auto; display: block; }
+  .tag { position: absolute; font-family: var(--head); font-weight: 700; font-size: .85rem; padding: 6px 10px; background: var(--ink); color: var(--white); white-space: nowrap; }
+  .t1 { top: 9%; right: 0; } .t2 { bottom: 12%; right: 4%; } .t3 { bottom: 12%; left: 2%; } .t4 { top: 9%; left: -4%; background: var(--yellow); color: var(--ink); }
+  .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--head); font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1; letter-spacing: -0.03em; }
+  .center em { font-style: normal; font-family: var(--mono); font-weight: 400; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-deep); margin-bottom: 8px; }
+  .loop .lede { margin-top: 24px; max-width: 52ch; }
+  .callout { margin: 24px 0 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--yellow); color: var(--ink-soft); }
+  @media (max-width: 860px) { .loop-grid { grid-template-columns: 1fr; } }
 
-  .ink-band { background: var(--ink); color: var(--white); }
-  .ink-band .lede, .ink-band p { color: #d9d9d9; }
-  .ink-band h2, .ink-band h3 { color: var(--white); }
-  .crew { margin-top: clamp(48px, 6vw, 80px); }
-  .yellow-text { color: var(--yellow) !important; }
-
-  .compare { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
-  .compare th, .compare td { text-align: left; padding: 18px 16px; border-bottom: 1px solid rgba(255, 255, 255, .25); vertical-align: top; }
-  .compare thead th { font-family: var(--head); font-size: 1.35rem; border-bottom: 2px solid var(--white); }
-  .compare tbody th { font-weight: 600; width: 24%; }
-  .compare td { color: #e4e9ef; }
-  .compare td.fw { color: var(--white); font-weight: 600; }
-  .compare thead th:last-child { color: var(--yellow); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (max-width: 700px) {
-    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; }
-    .compare thead { display: none; }
-    .compare tr { padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .25); }
-    .compare th, .compare td { border: 0; padding: 4px 0; }
-    .compare td::before { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
-    .compare td:nth-of-type(1)::before { content: 'A typical agency'; }
-    .compare td:nth-of-type(2)::before { content: 'Flywheel'; color: var(--yellow); opacity: 1; }
-  }
-
-  .quiet-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; counter-reset: q; }
-  .quiet-list li { counter-increment: q; padding: 26px 0 30px; border-top: 1px solid rgba(255, 255, 255, .2); }
-  .quiet-list li::before { content: counter(q, decimal-leading-zero); display: block; font-family: var(--head); font-weight: 700; color: var(--yellow); font-size: 1.1rem; margin-bottom: 10px; }
-  .quiet-list h3 { margin-bottom: 8px; font-size: 1.35rem; }
-  .quiet-list p { margin: 0; }
-  @media (max-width: 1000px) { .quiet-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* dark quiet parts */
+  .dark { background: var(--ink); color: #bdbcb7; }
+  .dark h2, .dark h3 { color: var(--white); }
+  .dark .eyebrow { color: var(--yellow); }
+  .hi { color: var(--yellow); }
+  .quiet h2 { margin-bottom: clamp(40px, 5vw, 64px); }
+  .quiet-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
+  .quiet-list li { border-top: 1px solid #333; padding: 28px 0 32px; }
+  .num { font-family: var(--mono); font-size: .8rem; color: var(--yellow); margin: 0 0 12px; }
+  .quiet-list h3 { font-size: clamp(1.3rem, 1.9vw, 1.7rem); margin-bottom: 10px; }
+  .quiet-list p:last-child { margin: 0; }
+  .loudest { border-top: 2px solid var(--yellow); padding-top: 28px; margin-top: 8px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .loudest h3 { font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 1; margin-bottom: 16px; }
+  .promise { margin: 0; background: var(--yellow); color: var(--ink); padding: 24px 26px; font-family: var(--head); font-weight: 800; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .promise span { display: block; font-family: var(--mono); font-weight: 400; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+  .outsider { margin: clamp(48px, 6vw, 72px) 0 0; font-family: var(--head); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; color: var(--white); }
+  @media (max-width: 960px) { .quiet-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .loudest { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .quiet-list { grid-template-columns: 1fr; } }
-  .intro.wide { max-width: 820px; }
-  .kicker { font-family: var(--head); font-style: italic; font-weight: 600; font-size: 1.35rem; color: var(--oxblood); margin: 0 0 12px; }
-  .truth .intro .lede { margin-top: 24px; max-width: 52ch; color: var(--ink); font-size: clamp(1.15rem, 1.6vw, 1.3rem); }
-  .truth .measure { margin-top: 16px; color: var(--ink-soft); font-size: 1.1rem; }
-  .stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
-  .stakes h3 { padding-bottom: 14px; border-bottom: 2px solid currentColor; }
-  .lose { color: var(--oxblood); }
-  .win { color: var(--slate); }
-  .stakes ul { list-style: none; margin: 0; padding: 0; }
-  .stakes li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 1.1rem; }
-  @media (max-width: 760px) { .stakes { grid-template-columns: 1fr; } }
-  .site-rule .lede { margin-top: 20px; }
-  .option { background: var(--bone); padding: clamp(24px, 3vw, 40px); border-left: 6px solid var(--yellow); }
-  .option .tag { margin: 0 0 8px; font-size: .875rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: .06em; }
-  .option h3 { margin-bottom: 12px; }
-  .option p:last-child { margin: 0; color: var(--ink-soft); }
+
+  /* deal */
+  .deal h2 { max-width: 20ch; }
+  .deal-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: clamp(32px, 4vw, 48px) 0; }
+  .deal-copy .lede { color: var(--ink); max-width: none; }
+  .deal-copy p:last-child { color: var(--mute); margin: 0; }
+  .wontwill { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; border-top: 2px solid var(--ink); padding-top: 20px; }
+  .wontwill ul { list-style: none; margin: 0; padding: 0; }
+  .wontwill li { border-top: 1px solid var(--rule); padding: 18px 0; font-family: var(--head); font-weight: 700; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.015em; }
+  .wontwill li:last-child { border-bottom: 1px solid var(--rule); }
+  .wont li { color: var(--mute); text-decoration: line-through; text-decoration-thickness: 2px; }
+  @media (max-width: 760px) { .deal-copy, .wontwill { grid-template-columns: 1fr; } }
+
+  /* crew */
+  .crew-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .crew .photo img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .crew .lede { margin-top: 24px; max-width: 52ch; color: var(--ink); }
+  .crew-rows { margin: 24px 0 0; }
+  .crew-rows div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; border-top: 1px solid var(--rule); padding: 16px 0; }
+  .crew-rows div:last-child { border-bottom: 1px solid var(--rule); }
+  .crew-rows dt { font-family: var(--head); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .crew-rows dd { margin: 0; color: var(--mute); }
+  .proofline { margin: 20px 0 0; font-weight: 700; }
+  @media (max-width: 860px) { .crew-grid { grid-template-columns: 1fr; } .crew-rows div { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* website + pricing head */
+  .site-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+  .site-head p { color: var(--ink-soft); font-size: 1.1rem; margin: 0; }
+  .site-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+  .site-grid .step { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .site-grid h3 { margin-bottom: 10px; }
+  .site-grid p:last-child { color: var(--mute); margin: 0; }
+  .option { background: var(--ink); color: #bdbcb7; padding: 26px; }
+  .option .who { color: var(--yellow); }
+  .option h3 { color: var(--white); font-size: 1.5rem; }
+  @media (max-width: 960px) { .site-grid { grid-template-columns: 1fr 1fr; } .site-head { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .site-grid { grid-template-columns: 1fr; } }
+
+  /* compare */
+  .compare-band h2 { margin-bottom: 32px; }
+  .compare { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+  .compare th, .compare td { text-align: left; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .compare thead th { font-family: var(--mono); font-weight: 400; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .compare thead th:last-child { color: var(--amber-deep); }
+  .compare tbody th { font-weight: 400; color: var(--ink-soft); width: 24%; }
+  .compare td { font-family: var(--head); font-weight: 600; font-size: 1.15rem; color: var(--mute); width: 30%; }
+  .compare td.fw { font-weight: 800; color: var(--ink); width: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .consult-strip { margin: 40px 0 0; background: var(--bone); padding: 22px 26px; display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: baseline; }
+  .consult-strip span { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-deep); }
+  .consult-strip a { font-weight: 700; }
+  @media (max-width: 700px) {
+    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100% !important; }
+    .compare thead { display: none; }
+    .compare tr { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .compare th, .compare td { border: 0; padding: 3px 0; }
+    .compare td::before { display: block; font-family: var(--mono); font-weight: 400; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+    .compare td:nth-of-type(1)::before { content: 'A typical agency'; }
+    .compare td:nth-of-type(2)::before { content: 'Flywheel'; color: var(--amber-deep); }
+    .consult-strip { grid-template-columns: 1fr; }
+  }
+
+  /* pricing */
   .tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .tiers li { border-top: 2px solid var(--white); padding-top: 18px; display: grid; gap: 4px; }
-  .tiers span { font-weight: 600; }
-  .tiers b { font-family: var(--head); font-size: clamp(2.2rem, 4vw, 3rem); color: var(--yellow); line-height: 1.1; }
-  .tiers small { color: #e4e9ef; }
-  .slate .more { color: var(--white); }
-  .after { margin: 32px 0 0; }
-  @media (max-width: 700px) { .tiers { grid-template-columns: 1fr; } }
-  .straight .lede { margin-top: 20px; max-width: 56ch; }
-  .closing .lede { margin-top: 20px; max-width: 48ch; }
+  .tiers li { background: var(--white); padding: 28px; }
+  .tiers li.featured { background: var(--yellow); }
+  .who-t { margin: 4px 0 0; color: var(--ink-soft); font-size: .95rem; padding-bottom: 18px; border-bottom: 1px solid currentColor; border-color: rgba(21,21,21,.2); }
+  .price { margin: 18px 0 0; color: var(--ink-soft); }
+  .price b { font-family: var(--head); font-weight: 900; font-size: clamp(2.4rem, 4vw, 3.4rem); letter-spacing: -0.04em; margin-right: 6px; }
+  .pricing .actions { align-items: center; }
+  .plain { color: var(--ink-soft); }
+  @media (max-width: 760px) { .tiers { grid-template-columns: 1fr; } }
+
+  /* closing */
+  .closing h2 { font-size: clamp(2.8rem, 7vw, 6rem); max-width: 14ch; }
+  .closing .lede { margin-top: 24px; color: var(--ink); max-width: 46ch; }
+  .eyebrow.ink { color: var(--ink); }
 </style>

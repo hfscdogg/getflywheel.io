@@ -1,11 +1,59 @@
 {
   "trailingSlash": true,
   "headers": [
-    { "source": "/_astro/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] },
-    { "source": "/(.*)", "missing": [{ "type": "host", "value": "www.getflywheel.io" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.getflywheel.io"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ai-staff/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/network/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/community/",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }

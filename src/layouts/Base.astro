@@ -1,7 +1,7 @@
 ---
-import '@fontsource/zilla-slab/latin-700.css';
-import '@fontsource/zilla-slab/latin-600-italic.css';
-import '@fontsource-variable/hanken-grotesk/wght.css';
+import '@fontsource-variable/archivo/wght.css';
+import '@fontsource-variable/inter-tight/wght.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
 import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -33,7 +33,7 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex,follow" />}
-  <meta name="theme-color" content="#f1eee6" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flywheel" />
   <meta property="og:title" content={fullTitle} />
@@ -43,6 +43,7 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Flywheel for language models" />
@@ -53,11 +54,11 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/brand/flywheel-horizontal-black.png" alt="Flywheel" width="147" height="32" /></a>
+      <a class="brand" href="/"><img src="/brand/flywheel-horizontal-color.svg" alt="Flywheel" width="97" height="40" /></a>
       <button class="menu-toggle" aria-controls="nav" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
       <nav id="nav" class="site-nav" aria-label="Main">
         {SITE.nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
-        <a class="btn primary" href={SITE.applyUrl} data-track="cta_click" data-label="Apply (header)">Apply for a seat</a>
+        <a class="btn primary" href={SITE.applyUrl} data-track="cta_click" data-label="Talk to Henry (header)">Talk to Henry</a>
       </nav>
     </div>
   </header>
@@ -69,29 +70,28 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
     <div class="wrap">
       <div class="cols">
         <div>
-          <a class="brand" href="/"><img src="/brand/flywheel-horizontal-yellow.png" alt="Flywheel" width="129" height="28" /></a>
-          <p class="motto">AI staff for custom integration firms, and a network of integrators who share what works. Built in Richmond, Virginia, inside Livewire.</p>
+          <a class="brand" href="/"><img src="/brand/flywheel-horizontal-color.svg" alt="Flywheel" width="88" height="36" /></a>
+          <p class="motto">Marketing built by an integrator, for integrators. One integrator per market. Built in Richmond, Virginia, inside Livewire.</p>
         </div>
         <div>
           <h4>Product</h4>
           <ul>
             <li><a href="/how-it-works/">How it works</a></li>
-            <li><a href="/ai-staff/">AI staff</a></li>
+            <li><a href="/consulting/">Consulting</a></li>
             <li><a href="/pricing/">Pricing</a></li>
           </ul>
         </div>
         <div>
-          <h4>Community</h4>
+          <h4>Company</h4>
           <ul>
-            <li><a href="/network/">The network</a></li>
-            <li><a href="/network/#contributor-pool">Contributor pool</a></li>
             <li><a href="/about/">About</a></li>
+            <li><a href="/#faq">Questions</a></li>
           </ul>
         </div>
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a href={SITE.applyUrl}>Apply for a founding seat</a></li>
+            <li><a href={SITE.applyUrl}>Talk to Henry</a></li>
             <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             <li><a href={`mailto:${SITE.pressEmail}`}>{SITE.pressEmail}</a></li>
           </ul>

@@ -1,9 +1,9 @@
 export const SITE = {
   name: 'Flywheel',
   url: 'https://www.getflywheel.io/',
-  tagline: 'AI staff for custom integrators, connected by a member network',
+  tagline: 'Marketing built by an integrator, for integrators',
   description:
-    'Flywheel gives custom integration firms AI employees for marketing, outbound, service triage and system design. Each firm owns its own data warehouse, and lessons from every member make every member’s staff smarter.',
+    'Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A plain-English brief every Monday, posts from your crew’s real jobs, owner approval on everything and one integrator per market.',
   email: 'hello@getflywheel.io',
   pressEmail: 'press@getflywheel.io',
   location: 'Richmond, Virginia',
@@ -15,6 +15,7 @@ export const SITE = {
   nav: [
     { label: 'How it works', href: '/how-it-works/' },
     { label: 'Pricing', href: '/pricing/' },
+    { label: 'Consulting', href: '/consulting/' },
     { label: 'About', href: '/about/' },
   ],
 };
