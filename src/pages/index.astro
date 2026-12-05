@@ -1,226 +1,245 @@
 ---
-// Home, told as a StoryBrand story with the integrator as the hero and Flywheel as the guide:
-// the hero and what they want → the problem (external, internal, philosophical) → the guide (empathy and
-// authority) → the plan → the staff → the network → what's at stake → the call to action (closing band).
+// Home, anti-agency draft (Dec 2026). Story: marketing built by an integrator, for integrators.
+// Problem (the outsider agency) → guide (Livewire, an integrator) → what you get every week →
+// your crew is the content team (real jobs, not AI slop) → agency vs. Flywheel → straight talk → three steps → call.
+// Copy rules: no claim that posts are great, no claim that data never leaves, no unchecked numbers.
 import Base from '../layouts/Base.astro';
-import SeatProfile from '../components/SeatProfile.astro';
-import NetworkDiagram from '../components/NetworkDiagram.astro';
 import FaqList from '../components/FaqList.astro';
-import { SITE, STAFF } from '../site';
 import type { Faq } from '../schema';
 
-const problems = [
-  { t: 'Marketing', p: 'It gets posted when there’s time, and there’s never time.' },
-  { t: 'Follow-up', p: 'Quotes and leads go cold while the team is on a job site.' },
-  { t: 'Service triage', p: 'The same two people route every ticket, nights and weekends included.' },
-  { t: 'Back office', p: 'Nobody has the hours to look for what the numbers are hiding.' },
+const talkUrl = '/apply/';
+
+const agencyPains = [
+  'They’ve never pulled wire, so they write like it.',
+  'The monthly report is twenty charts and no answer to “did the phone ring?”',
+  'Posts go out with stock photos of a room you didn’t build.',
+  'They hold the logins. Leaving means starting over.',
+  'When the numbers drop, it’s the algorithm.',
 ];
 
-const plan = [
-  { t: 'Own your data', p: 'We set up a data warehouse in your firm’s name. You give us one login to it, and you can take it back with one click.' },
-  { t: 'Hire the seat that hurts most', p: 'Each AI employee gets a name, a job description, one number to move, a manager on your team and a 90-day probation.' },
-  { t: 'Join the network', p: 'Your staff learns from what works at every member firm. Your customer records stay in your warehouse.' },
+const weekly = [
+  { t: 'A Monday brief in plain English.', p: 'Your real numbers from Google, your calls and your forms, next to last week’s. Every number comes with one next step. No 20-page deck.' },
+  { t: 'Post ideas from your own jobs.', p: 'Ideas and drafts start from your projects and your photos, not stock. A draft is a starting point. You edit it, and it learns from your edits.' },
+  { t: 'Nothing goes out without you.', p: 'The owner approves every post and every site change. Approve, edit or say no in a few taps.' },
+  { t: 'Your data, in your name.', p: 'Your numbers live in a data warehouse your firm owns. You can see who has access and turn it off. If you leave, the data stays with you.' },
 ];
 
-const without = [
-  'Leads go cold between the job site and the office.',
-  'Service calls land on the owner’s phone at 9 p.m.',
-  'Every hire takes months to find and train, and you start over when someone leaves.',
-  'You learn every hard lesson alone.',
+const crew = [
+  { t: 'Shot by your techs.', p: 'Phone photos and short clips from today’s job, sent from the truck.' },
+  { t: 'Written by Flywheel.', p: 'A caption and a short story built around what’s in the shot. No made-up details.' },
+  { t: 'Approved by you.', p: 'Nothing goes out until the owner says yes.' },
 ];
-const withFw = [
-  'Every quote gets followed up, every week, without anyone having to remember.',
-  'Service gets a first response in minutes and a diagnosis before a truck rolls.',
-  'Your staff gets better every month and answers to your people.',
-  'You run the firm with the playbooks of the best integrators in the channel behind you.',
+
+const compare = [
+  { row: 'Who built it', agency: 'Marketers', fw: 'An integration firm' },
+  { row: 'How you hear from it', agency: 'A monthly deck', fw: 'A Monday brief with one next step per number' },
+  { row: 'Where posts come from', agency: 'Stock photos and templates', fw: 'Your crew’s photos from real jobs' },
+  { row: 'Who says yes', agency: 'Often nobody asks', fw: 'You approve before anything goes out' },
+  { row: 'Where your data lives', agency: 'In their accounts', fw: 'In a warehouse in your firm’s name' },
+  { row: 'When numbers drop', agency: '“The algorithm”', fw: 'The brief says so, and says what to try next' },
+];
+
+const steps = [
+  { t: 'A 30-minute call.', p: 'The work you want, the towns you serve, the jobs you turn down.' },
+  { t: 'We connect what you already have.', p: 'Google Analytics, Search Console, your Google Business Profile and your call tracking flow into a warehouse in your firm’s name.' },
+  { t: 'Your first Monday brief.', p: 'Real numbers, one next step each, and post ideas from your jobs.' },
 ];
 
 const faqs: Faq[] = [
-  { q: 'What is Flywheel?', a: 'Flywheel is a community-powered AI platform for custom integration firms. It gives each member firm AI employees for marketing, outbound sales, service triage and system design, which the team reaches by text like any coworker. Each firm owns its own data warehouse, and the patterns learned across member firms make every member’s staff better.' },
-  { q: 'Do I have to replace my CRM or the tools I use?', a: 'No. The staff works on top of the tools you already run, such as QuickBooks, your CRM and your ticketing, through one login you give us. When Flywheel builds a connector for one member, every member on that tool gets it.' },
-  { q: 'Who owns my data?', a: 'You do. Your warehouse is in your firm’s name from day one, and Flywheel works on credentialed access only. Customer records are never pooled or resold. Only anonymized patterns go to the network, and aggregates are never cut thin enough to identify a member.' },
-  { q: 'How is this different from hiring a consultant?', a: 'A consultant maps the problem and leaves. Flywheel’s staff does the work every week, is measured on one number per seat, and gets better as the network grows. It was built and proven inside Livewire, a working integration firm, before it was offered to anyone else.' },
-  { q: 'What does it cost?', a: 'Plans are priced by headcount: one hire is $749 a month, three hires with your own warehouse is $1,749, and the full staff with the System Designer and a quarterly numbers review is $3,499. Every account has a one-time $4,999 setup fee.' },
-  { q: 'What if an AI employee doesn’t work out?', a: 'Every seat starts on a 90-day probation with one number it’s expected to move. If it doesn’t move it, you let it go, the same as any hire.' },
+  { q: 'Is Flywheel an agency?', a: 'No. It’s software built and run by an integration firm. It tells you what’s working and drafts the work. You decide what goes out.' },
+  { q: 'Do I have to fire my web person?', a: 'No. Plenty of firms keep the person who builds their site. The brief gives you both the same list of what to fix.' },
+  { q: 'Who can see my data?', a: 'It lives in a warehouse in your firm’s name. Flywheel’s software reads it to write your brief and your drafts. You decide who else gets access, and you can remove ours.' },
+  { q: 'Will the posts sound like us?', a: 'They start from your jobs and photos, and they get closer as you edit. Early drafts need your hand. We won’t pretend otherwise.' },
 ];
 ---
 <Base
-  title="Flywheel · AI staff for custom integrators"
-  description="Flywheel gives integration firms AI employees for marketing, outbound, service triage and system design. Your team texts them like coworkers, your data stays in a warehouse you own, and every member firm makes your staff smarter."
+  title="Flywheel · Marketing built by an integrator, for integrators"
+  description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Monday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything and data in your own name."
   faqs={faqs}
+  cta={false}
 >
-  <!-- The hero, and what they want -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Your firm, fully staffed.</h1>
-        <p class="lede">You started an integration firm to do great work for clients. Flywheel gives you AI employees for the marketing, follow-up and service calls that pile up in the meantime. Your team texts them like coworkers.</p>
+        <h1>Marketing built by an integrator, for integrators.</h1>
+        <p class="lede">Flywheel started inside Livewire, a Richmond integration firm, to fix our own marketing. Every Monday you get your real numbers, one next step for each and post ideas from your own jobs. You approve everything. You own the data.</p>
         <div class="actions">
-          <a class="btn primary" href={SITE.applyUrl} data-track="cta_click" data-label="Apply (hero)">Apply for a founding seat</a>
-          <a class="btn quiet" href="/how-it-works/">How it works</a>
+          <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
+          <a class="btn quiet" href="/how-it-works/">See a real brief</a>
         </div>
       </div>
       <figure class="photo hero-photo">
-        <!--
-          Temporary hero placeholder.
-          Photo: "A group of men working on a project" by Nate Johnston on Unsplash
-          https://unsplash.com/photos/a-group-of-men-working-on-a-project-TltGIe9PK4Y
-          Photo id TltGIe9PK4Y. Free to use under the Unsplash License.
-          The source is vertical; the file is a 5:4 crop around the huddle and the
-          plywood table, and object-position keeps those faces in frame on mobile.
-        -->
-        <picture>
-          <source srcset="/photos/builders-blueprints.avif" type="image/avif" />
-          <source srcset="/photos/builders-blueprints.webp" type="image/webp" />
-          <img src="/photos/builders-blueprints.jpg" alt="Three builders bent over blueprints on a plywood table at a home construction site" width="1400" height="1120" fetchpriority="high" />
-        </picture>
-        <figcaption>Photo by <a href="https://unsplash.com/@natejohnston">Nate Johnston</a> on <a href="https://unsplash.com/photos/a-group-of-men-working-on-a-project-TltGIe9PK4Y">Unsplash</a></figcaption>
+        <img src="/photos/technician-ceiling.jpg" alt="A technician installing equipment in a ceiling" width="1000" height="550" fetchpriority="high" />
       </figure>
     </div>
   </section>
 
-  <!-- Proof, as one sentence -->
-  <section class="yellow band tight">
-    <div class="wrap">
-      <p class="proof">At Livewire, the AI staff books <b>47 outbound conversations</b> a month, answers service requests in <b>3&nbsp;minutes</b> and keeps <b>34 permit-sourced projects</b> in the pipeline.</p>
-    </div>
-  </section>
-
-  <!-- The problem -->
-  <section class="band">
-    <div class="wrap problem">
-      <div>
-        <h2>Every integrator solves the same problems alone.</h2>
-        <p class="lede">Hiring is slow and expensive. Consultants map the problem and leave. So the owner ends up as the marketing department, the follow-up desk and the after-hours dispatcher.</p>
-      </div>
-      <div class="items one">
-        {problems.map((r) => <div><h3>{r.t}</h3><p>{r.p}</p></div>)}
-      </div>
-    </div>
-    <div class="wrap">
-      <p class="aside">And the lessons each firm learns the hard way stay inside its own four walls.</p>
-    </div>
-  </section>
-
-  <!-- The guide: empathy and authority -->
+  <!-- The problem: the outsider agency -->
   <section class="bone band">
+    <div class="wrap problem">
+      <h2>You’ve had an agency. You know how it goes.</h2>
+      <ul class="pains">
+        {agencyPains.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="aside">That isn’t a people problem. It’s an outsider problem.</p>
+    </div>
+  </section>
+
+  <!-- The guide -->
+  <section class="yellow band">
     <div class="wrap pair">
       <figure class="photo">
         <img src="/photos/livewire-van.jpg" alt="A Livewire service van parked outside the Livewire office in Richmond" width="1000" height="550" loading="lazy" />
       </figure>
       <div>
-        <h2>We run an integration firm too.</h2>
-        <p class="lede">Flywheel was built inside Livewire, which has installed and serviced technology in Richmond since 1994.</p>
-        <p class="measure">We know what a truck roll costs and what a Friday service call does to a weekend. We put these AI employees on our own payroll first, held each one to a single number, and kept only the ones that moved it. Now we’re offering the same staff to a small group of firms, and building the network we wish we’d had.</p>
-        <a class="more" href="/about/">Read the Livewire story</a>
+        <h2>We’re an integrator first.</h2>
+        <p class="lede ink">Livewire has installed and serviced technology in Richmond since 1994. We built Flywheel to run our own marketing, and we still use it every Monday. Livewire is Flywheel’s first firm. Now a few other integrators use it too.</p>
+        <p class="measure">We know what a truck roll costs. We know a slow January. We built the tool we wanted from our own agency.</p>
+        <a class="more ink-line" href="/about/">Read the Livewire story</a>
       </div>
     </div>
   </section>
 
-  <!-- The plan -->
-  <section class="slate band" id="plan">
+  <!-- What you get -->
+  <section class="band">
     <div class="wrap">
       <div class="intro">
-        <h2>Three steps to a fully staffed firm.</h2>
-        <p>There’s no software to build or host and nothing to rip out. You keep your data, your customers and the final say on everything that goes out.</p>
+        <h2>Four things, every week.</h2>
+      </div>
+      <ol class="cards">
+        {weekly.map((w) => <li><h3>{w.t}</h3><p>{w.p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Your crew is the content team -->
+  <section class="ink-band band">
+    <div class="wrap pair">
+      <div>
+        <h2>The best content crew you have already wears a tool belt.</h2>
+        <p class="lede">The internet is filling up with AI slop: stock rooms, made-up stories, posts that could be about any firm in any town. Your installers are the cure. They’re in real homes every day, pulling wire, hanging speakers and turning on the lights for the first time.</p>
+        <p class="measure">They snap the photo or the 10-second clip on the job. Flywheel turns it into a post that says what they did and why it matters. You approve it. The proof is real because the job was real.</p>
+      </div>
+      <figure class="photo">
+        <img src="/photos/patch-panel.jpg" alt="A rack and patch panel finished by a Livewire technician" width="1024" height="1024" loading="lazy" />
+      </figure>
+    </div>
+    <div class="wrap">
+      <ol class="steps crew">
+        {crew.map((c) => <li><h3>{c.t}</h3><p>{c.p}</p></li>)}
+      </ol>
+      <p class="aside yellow-text">AI does the typing. Your crew does the work. That’s the difference.</p>
+    </div>
+  </section>
+
+  <!-- Side by side -->
+  <section class="slate band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>An agency vs. Flywheel</h2>
+      </div>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"><span class="sr">Question</span></th><th scope="col">A typical agency</th><th scope="col">Flywheel</th></tr>
+        </thead>
+        <tbody>
+          {compare.map((c) => <tr><th scope="row">{c.row}</th><td>{c.agency}</td><td class="fw">{c.fw}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Straight talk -->
+  <section class="bone band tight">
+    <div class="wrap straight">
+      <h2>We’ll tell you when it isn’t working.</h2>
+      <p class="lede">Early post drafts read too generic. Pilot owners told us so. So drafts now start from your own jobs and photos, and you edit before anything goes out. The brief shows the bad weeks too. That’s the point.</p>
+    </div>
+  </section>
+
+  <!-- How it starts -->
+  <section class="band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Three steps.</h2>
       </div>
       <ol class="steps">
-        {plan.map((s) => <li><h3>{s.t}</h3><p>{s.p}</p></li>)}
+        {steps.map((s) => <li><h3>{s.t}</h3><p>{s.p}</p></li>)}
       </ol>
-      <div class="actions">
-        <a class="btn primary" href={SITE.applyUrl} data-track="cta_click" data-label="Apply (plan)">Apply for a founding seat</a>
-        <a class="btn quiet" href="/how-it-works/">See the details</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- The staff -->
-  <section class="band">
-    <div class="wrap">
-      <div class="intro">
-        <h2>Four seats, each measured on one number.</h2>
-        <p>You name them, someone on your team manages them, and anyone can text them. Each one starts on a 90-day probation.</p>
-      </div>
-      <div class="seats">
-        {STAFF.map((s) => <SeatProfile role={s.role} line={s.line} moves={s.moves} reports={s.reports} />)}
-      </div>
-      <p class="after"><a class="more" href="/ai-staff/">What each seat does</a></p>
-    </div>
-  </section>
-
-  <!-- The network -->
-  <section class="bone band">
-    <div class="wrap pair net">
-      <div>
-        <h2>Your data stays home. What works gets shared.</h2>
-        <p class="measure">Every member keeps its customer records in its own warehouse. What the network shares is the pattern: the follow-up cadence that books the meeting, the triage step that saves a truck roll. When one member’s staff gets better, every member’s does.</p>
-        <p class="measure">Members who build a tool the community uses are paid from the contributor pool every quarter it runs.</p>
-        <a class="more" href="/network/">How the network works</a>
-      </div>
-      <NetworkDiagram />
-    </div>
-  </section>
-
-  <!-- What's at stake -->
-  <section class="band">
-    <div class="wrap">
-      <div class="intro">
-        <h2>The channel is going to get AI staff. The question is whose.</h2>
-        <p>The firms that staff up first will answer faster, follow up longer and learn quicker than the firm down the street.</p>
-      </div>
-      <div class="stakes">
-        <div>
-          <h3 class="lose">If nothing changes</h3>
-          <ul>{without.map((t) => <li>{t}</li>)}</ul>
-        </div>
-        <div>
-          <h3 class="win">With a Flywheel staff</h3>
-          <ul>{withFw.map((t) => <li>{t}</li>)}</ul>
-        </div>
-      </div>
     </div>
   </section>
 
   <FaqList faqs={faqs} />
+
+  <!-- Closing band -->
+  <section class="yellow band">
+    <div class="wrap closing">
+      <h2>Talk to an integrator, not a sales rep.</h2>
+      <p class="lede ink">20 minutes with Henry. Bring your last agency report and we’ll show you what your Monday brief would say instead.</p>
+      <div class="actions">
+        <a class="btn" href={talkUrl} data-track="cta_click" data-label="Book a call (closing band)">Book a call</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 7vw, 96px); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); max-width: 11ch; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero h1 { font-size: clamp(2.8rem, 6vw, 4.75rem); max-width: 14ch; }
   .hero .lede { margin-top: 28px; }
-  .hero-photo picture { display: block; }
-  .hero-photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 42%; }
+  .hero-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; }
-    .hero-photo img { aspect-ratio: 16 / 10; object-position: center 30%; }
+    .hero-photo img { aspect-ratio: 16 / 10; }
   }
 
-  .proof { margin: 0; font-family: var(--head); font-weight: 600; font-style: italic; font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.25; max-width: 32ch; }
-  .proof b { font-style: normal; font-weight: 700; }
-
   .problem { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 80px; align-items: start; }
-  .problem .lede { margin-top: 24px; }
-  .items.one { grid-template-columns: 1fr; }
+  .pains { list-style: none; margin: 0; padding: 0; }
+  .pains li { padding: 18px 0; border-top: 1px solid var(--rule); font-size: 1.15rem; }
+  .pains li:last-child { border-bottom: 1px solid var(--rule); }
   .aside { margin: clamp(48px, 6vw, 80px) 0 0; font-family: var(--head); font-style: italic; font-weight: 600; font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.2; max-width: 30ch; color: var(--oxblood); }
   @media (max-width: 860px) { .problem { grid-template-columns: 1fr; } }
 
   .pair h2 + .lede { margin-top: 20px; }
   .pair .lede { margin-bottom: 20px; }
+  .ink { color: var(--ink); }
+  .ink-line { text-decoration-color: var(--ink); }
 
-  .seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
-  @media (max-width: 1080px) { .seats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .seats { grid-template-columns: 1fr; } }
-  .after { margin: 40px 0 0; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: card; }
+  .cards li { counter-increment: card; border-top: 4px solid var(--ink); padding-top: 20px; }
+  .cards li::before { content: counter(card); display: block; font-family: var(--head); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--slate); margin-bottom: 14px; }
+  .cards h3 { margin-bottom: 10px; }
+  .cards p { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 1080px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
-  .net h2 { margin-bottom: 24px; }
-  .net .more { display: inline-block; margin-top: 8px; }
+  .ink-band { background: var(--ink); color: var(--white); }
+  .ink-band .lede, .ink-band p { color: #d9d9d9; }
+  .ink-band h2, .ink-band h3 { color: var(--white); }
+  .crew { margin-top: clamp(48px, 6vw, 80px); }
+  .yellow-text { color: var(--yellow) !important; }
 
-  .stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
-  .stakes h3 { padding-bottom: 14px; border-bottom: 2px solid currentColor; }
-  .lose { color: var(--oxblood); }
-  .win { color: var(--slate); }
-  .stakes ul { list-style: none; margin: 0; padding: 0; }
-  .stakes li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-  @media (max-width: 760px) { .stakes { grid-template-columns: 1fr; } }
+  .compare { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+  .compare th, .compare td { text-align: left; padding: 18px 16px; border-bottom: 1px solid rgba(255, 255, 255, .25); vertical-align: top; }
+  .compare thead th { font-family: var(--head); font-size: 1.35rem; border-bottom: 2px solid var(--white); }
+  .compare tbody th { font-weight: 600; width: 24%; }
+  .compare td { color: #e4e9ef; }
+  .compare td.fw { color: var(--white); font-weight: 600; }
+  .compare thead th:last-child { color: var(--yellow); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 700px) {
+    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; }
+    .compare thead { display: none; }
+    .compare tr { padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+    .compare th, .compare td { border: 0; padding: 4px 0; }
+    .compare td::before { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+    .compare td:nth-of-type(1)::before { content: 'A typical agency'; }
+    .compare td:nth-of-type(2)::before { content: 'Flywheel'; color: var(--yellow); opacity: 1; }
+  }
+
+  .straight .lede { margin-top: 20px; max-width: 56ch; }
+  .closing .lede { margin-top: 20px; max-width: 48ch; }
 </style>
