@@ -19,10 +19,12 @@ const quietParts = [
   { t: 'Your posts are a dentist’s posts.', p: 'Same template for the dentist, the roofer and you. Swap the logo, ship it.' },
   { t: 'Your best leads aren’t for sale.', p: 'They come from builders, designers and past clients. No agency can buy you that.' },
   { t: 'Posting more is not a strategy.', p: 'One real photo from a real job beats ten stock graphics.' },
+  { t: 'They’ll arm the shop across town.', p: 'They sell you a 10-foot wall. Then they sell your competitor an 11-foot ladder. Google cashes both checks.' },
 ];
 
 const instead = [
-  { t: 'Your data stays yours.', p: 'It lives in a warehouse in your firm’s name.' },
+  { t: 'Your accounts stay yours.', p: 'Your Google and social accounts stay in your name. Flywheel gets access, never ownership. Remove it any time.' },
+  { t: 'One integrator per market.', p: 'We won’t work for your competitor across town. Ever.' },
   { t: 'AI drafts. Your team approves.', p: 'We say it out loud. Nothing goes out without the owner’s yes.' },
   { t: 'Real numbers, every Monday.', p: 'Calls, forms and searches. Not impressions.' },
   { t: 'We’ll tell you when marketing isn’t the problem.', p: 'Sometimes it’s the phone that nobody answers or the quote that went out late. The brief says so.' },
@@ -44,7 +46,7 @@ const weekly = [
   { t: 'A Monday brief in plain English.', p: 'Your real numbers from Google, your calls and your forms, next to last week’s. Every number comes with one next step. No 20-page deck.' },
   { t: 'Post ideas from your own jobs.', p: 'Ideas and drafts start from your projects and your photos, not stock. A draft is a starting point. You edit it, and it learns from your edits.' },
   { t: 'Nothing goes out without you.', p: 'The owner approves every post and every site change. Approve, edit or say no in a few taps.' },
-  { t: 'Your data, in your name.', p: 'Your numbers live in a data warehouse your firm owns. You can see who has access and turn it off. If you leave, the data stays with you.' },
+  { t: 'Your accounts, in your name.', p: 'You add Flywheel to your Google accounts the same way you’d add an agency. The logins never change hands. Remove us any time.' },
 ];
 
 const crew = [
@@ -58,26 +60,29 @@ const compare = [
   { row: 'How you hear from it', agency: 'A monthly deck', fw: 'A Monday brief with one next step per number' },
   { row: 'Where posts come from', agency: 'Stock photos and templates', fw: 'Your crew’s photos from real jobs' },
   { row: 'Who says yes', agency: 'Often nobody asks', fw: 'You approve before anything goes out' },
-  { row: 'Where your data lives', agency: 'In their accounts', fw: 'In a warehouse in your firm’s name' },
+  { row: 'Who owns the accounts', agency: 'Often they do', fw: 'You do. We just get access' },
+  { row: 'Who else they work for', agency: 'Maybe the shop across town', fw: 'Never your competitor. One integrator per market' },
   { row: 'When numbers drop', agency: '“The algorithm”', fw: 'The brief says so, and says what to try next' },
 ];
 
 const steps = [
   { t: 'A 30-minute call.', p: 'The work you want, the towns you serve, the jobs you turn down.' },
-  { t: 'We connect what you already have.', p: 'Google Analytics, Search Console, your Google Business Profile and your call tracking flow into a warehouse in your firm’s name.' },
+  { t: 'Give us access.', p: 'Add Flywheel to Google Analytics, Search Console and your Google Business Profile, the same way you would an agency. We send a short checklist. That’s most of the work on your end.' },
   { t: 'Your first Monday brief.', p: 'Real numbers, one next step each, and post ideas from your jobs.' },
 ];
 
 const faqs: Faq[] = [
   { q: 'Is Flywheel an agency?', a: 'No. It’s software built and run by an integration firm. It tells you what’s working and drafts the work. You decide what goes out.' },
   { q: 'Do I have to fire my web person?', a: 'No. Plenty of firms keep the person who builds their site. The brief gives you both the same list of what to fix.' },
-  { q: 'Who can see my data?', a: 'It lives in a warehouse in your firm’s name. Flywheel’s software reads it to write your brief and your drafts. You decide who else gets access, and you can remove ours.' },
+  { q: 'Who can see my data?', a: 'Flywheel reads your accounts through the access you grant, and its software uses that to write your brief and your drafts. The access shows up in your own accounts, and you can remove it any time.' },
+  { q: 'Will you work with my competitor?', a: 'No. We take one integrator per market.' },
+  { q: 'What do I have to do to get started?', a: 'A 30-minute call and a few minutes adding Flywheel to your Google accounts. No software to install and nothing to build.' },
   { q: 'Will the posts sound like us?', a: 'They start from your jobs and photos, and they get closer as you edit. Early drafts need your hand. We won’t pretend otherwise.' },
 ];
 ---
 <Base
   title="Flywheel · Take back your front door"
-  description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Monday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything and data in your own name."
+  description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Monday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything, accounts in your own name and one integrator per market."
   faqs={faqs}
   cta={false}
 >
@@ -86,7 +91,7 @@ const faqs: Faq[] = [
       <div>
         <p class="eyebrow">Marketing built by an integrator, for integrators.</p>
         <h1>Take back <span class="nb">your front door.</span></h1>
-        <p class="lede">Your website, your Google listing and your social pages are your front door. An agency holds the keys, and you can’t see who walked in. Flywheel gives the keys back: your data in your name, your crew’s real work and a Monday look at who knocked.</p>
+        <p class="lede">Your website, your Google listing and your social pages are your front door. An agency holds the keys, and you can’t see who walked in. Flywheel gives the keys back: accounts in your name, your crew’s real work and a Monday look at who knocked.</p>
         <div class="actions">
           <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
           <a class="btn quiet" href="/how-it-works/">See a real brief</a>
@@ -294,7 +299,7 @@ const faqs: Faq[] = [
     .compare td:nth-of-type(2)::before { content: 'Flywheel'; color: var(--yellow); opacity: 1; }
   }
 
-  .quiet-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; counter-reset: q; }
+  .quiet-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; counter-reset: q; }
   .quiet-list li { counter-increment: q; padding: 26px 0 30px; border-top: 1px solid rgba(255, 255, 255, .2); }
   .quiet-list li::before { content: counter(q, decimal-leading-zero); display: block; font-family: var(--head); font-weight: 700; color: var(--yellow); font-size: 1.1rem; margin-bottom: 10px; }
   .quiet-list h3 { margin-bottom: 8px; font-size: 1.35rem; }
