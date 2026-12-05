@@ -14,8 +14,6 @@ export const SITE = {
   ga4: '',
   nav: [
     { label: 'How it works', href: '/how-it-works/' },
-    { label: 'AI staff', href: '/ai-staff/' },
-    { label: 'The network', href: '/network/' },
     { label: 'Pricing', href: '/pricing/' },
     { label: 'About', href: '/about/' },
   ],

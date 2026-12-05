@@ -1,52 +1,119 @@
 ---
+// Pricing, MVP draft (Dec 2026): one subscription priced by territory, one integrator per market.
+// Source: Henry's pricing draft for pilot firms (Dec 5). The first term is still Henry's open call,
+// so the page doesn't name one. No margins or agency price comparisons on the public page.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FaqList from '../components/FaqList.astro';
 import { SITE } from '../site';
 import type { Faq } from '../schema';
 
-const plans = [
-  { name: 'One hire', price: 749, line: 'Start with the seat that hurts most.', items: ['Any one seat: Marketing, Outbound or Support', 'A weekly brief to your approver', 'Patterns and playbooks from the network'] },
-  { name: 'Three hires', price: 1749, line: 'The core staff, plus your own warehouse.', items: ['Marketing, Outbound and Support', 'A data warehouse in your firm’s name', 'A weekly brief from each seat', 'Network patterns and benchmarks'], featured: true },
-  { name: 'Full staff', price: 3499, line: 'Every seat, and a quarterly sit-down with the owner.', items: ['All four seats, including System Designer', 'A data warehouse in your firm’s name', 'A quarterly numbers review with the owner', 'Network patterns and benchmarks'] },
+const talkUrl = '/apply/';
+
+const tiers = [
+  { name: 'Small metro', who: 'Under 500,000 people', price: 1495 },
+  { name: 'Most metros', who: 'The middle of the map', price: 1995, featured: true },
+  { name: 'Top 25 metros', who: 'The 25 largest US metros', price: 2995 },
+];
+
+const included = [
+  'A plain-English brief every Monday, with real numbers and a next step for each',
+  'Posts drafted from your crew’s job photos, for you to approve',
+  'Fixes for your website and Google profile, with the exact words to use',
+  'Lessons from members in other markets',
+  'No other integrator within 25 miles while you’re a member',
+];
+
+const notIncluded = [
+  { t: 'Running ads', p: 'The brief still reports on ads you already run.' },
+  { t: 'Newsletters', p: 'Both may become add-ons once we can show they pay off.' },
+  { t: 'Data warehouse builds', p: 'One-off work through Flywheel Consulting.' },
+];
+
+const give = [
+  'Logins in week one, the same way you’d give an agency',
+  'One person who approves drafts within 2 business days',
+  'At least 5 real job photos a week. Your crew can just text them.',
+  'Results shared with the network, with names removed',
+  'A 15-minute feedback call each quarter',
+  'A testimonial after 90 days, if the numbers moved',
+  'Referrals to integrators in other cities. One free month for each one that signs.',
+  'Keep your territory active. After 60 days unpaid or silent, it opens back up.',
+];
+
+const getBack = [
+  'No other integrator within 25 miles while you’re a member',
+  'A brief every Monday. If we miss two in a row, you can leave with no fee.',
+  'Your price is locked for the term',
+  'You own everything we make. Your website stays yours: we recommend, you decide.',
 ];
 
 const faqs: Faq[] = [
-  { q: 'Is there a setup fee?', a: 'Yes. Every account has a one-time $4,999 setup fee, which covers the business brief, building the warehouse, connecting your systems and the baseline each seat is measured against.' },
-  { q: 'How long is the commitment?', a: 'A 90-day first term, matching each seat’s probation, then month to month.' },
-  { q: 'Why price by headcount?', a: 'Because that’s the comparison an owner actually makes. A seat costs a fraction of a hire’s salary and benefits, starts in weeks instead of months and doesn’t leave for the competitor down the street.' },
-  { q: 'What do founding members pay?', a: 'Founding members lock in their price for life, plus 12 months as the only Flywheel firm in their metro, a vote on what gets built next and referral income on every firm they bring in.' },
+  { q: 'Is there a setup fee?', a: 'No.' },
+  { q: 'How long is the commitment?', a: 'We’re still setting the first term. We’ll tell you before you sign, and it’s month to month after that.' },
+  { q: 'What’s my territory?', a: 'A 25-mile circle around your shop. We turn away every other integrator inside it while you’re a member.' },
+  { q: 'Why does one integrator per market cost more?', a: 'Because it costs us sales. Agencies happily sell to the shop across town. We don’t, and we say so.' },
+  { q: 'Will you change my website?', a: 'No. Each Monday we recommend fixes with the exact words. Your web person makes them, and we check the live site and tell you it worked. If you want a site that updates itself, that’s a one-time Flywheel Consulting project.' },
 ];
 
-const offers = plans.map((p) => ({
-  '@type': 'Offer', name: `Flywheel ${p.name}`, description: p.line, price: p.price, priceCurrency: 'USD',
-  priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+const offers = tiers.map((t) => ({
+  '@type': 'Offer', name: `Flywheel, ${t.name}`, description: t.who, price: t.price, priceCurrency: 'USD',
+  priceSpecification: { '@type': 'UnitPriceSpecification', price: t.price, priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
   url: new URL('/pricing/', SITE.url).href,
 }));
-const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name: 'Flywheel AI staff for integrators', serviceType: 'AI employees for custom integration firms', provider: { '@id': `${SITE.url}#organization` }, offers }];
+const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name: 'Flywheel marketing for integrators', serviceType: 'Marketing subscription for custom integration firms, one integrator per market', provider: { '@id': `${SITE.url}#organization` }, offers }];
 ---
-<Base title="Pricing" description="Flywheel pricing for custom integration firms: One hire at $749 a month, Three hires with your own data warehouse at $1,749, or the Full staff at $3,499. One-time $4,999 setup. 90-day first term, then month to month." crumbs={[{ name: 'Pricing', url: '/pricing/' }]} faqs={faqs} schema={schema}>
-  <PageHero crumb="Pricing" title="Priced by the seat, compared against payroll." lede="Put a seat next to what a hire costs you in salary, benefits, training and turnover. Then pick the seat that hurts most." />
+<Base
+  title="Pricing"
+  description="Flywheel is priced by territory, one integrator per market: $1,495 a month for a small metro, $1,995 for most metros and $2,995 for the top 25 US metros. No setup fee."
+  crumbs={[{ name: 'Pricing', url: '/pricing/' }]}
+  faqs={faqs}
+  schema={schema}
+  cta={false}
+>
+  <PageHero crumb="Pricing" title="One integrator per market. Priced by territory." lede="Your territory is a 25-mile circle around your shop. While you’re a member, we turn away every other integrator inside it. No setup fee." />
 
   <section class="band">
     <div class="wrap">
       <div class="plans">
-        {plans.map((p) => (
-          <article class:list={['plan', { featured: p.featured }]}>
-            <p class="flag" aria-hidden={p.featured ? undefined : 'true'}>{p.featured ? 'Where most firms start' : '\u00a0'}</p>
-            <h2>{p.name}</h2>
-            <p class="line">{p.line}</p>
-            <p class="price"><b>${p.price.toLocaleString('en-US')}</b> a month</p>
-            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
-            <a class:list={['btn', { primary: p.featured }]} href={SITE.applyUrl} data-track="cta_click" data-label={`Apply (${p.name})`}>Apply</a>
+        {tiers.map((t) => (
+          <article class:list={['plan', { featured: t.featured }]}>
+            <h2>{t.name}</h2>
+            <p class="line">{t.who}</p>
+            <p class="price"><b>${t.price.toLocaleString('en-US')}</b> a month</p>
+            <a class:list={['btn', { primary: t.featured }]} href={talkUrl} data-track="cta_click" data-label={`Talk to Henry (${t.name})`}>Check my territory</a>
           </article>
         ))}
       </div>
-      <dl class="terms">
-        <div><dt>Setup</dt><dd>$4,999 once: business brief, warehouse, connections and baseline.</dd></div>
-        <div><dt>Term</dt><dd>90 days to start, then month to month.</dd></div>
-        <div><dt>Lease or build</dt><dd>We run it monthly, or you own it outright and we hand over the keys.</dd></div>
-      </dl>
+      <div class="split">
+        <div>
+          <h3>Every territory includes</h3>
+          <ul class="ticks">{included.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Not in the base price</h3>
+          <dl class="terms">{notIncluded.map((n) => <div><dt>{n.t}</dt><dd>{n.p}</dd></div>)}</dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bone band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>The deal, both ways.</h2>
+        <p>Membership works because both sides show up. Here’s what we ask and what we promise.</p>
+      </div>
+      <div class="stakes">
+        <div>
+          <h3 class="lose">What you give</h3>
+          <ol>{give.map((t) => <li>{t}</li>)}</ol>
+        </div>
+        <div>
+          <h3 class="win">What you get back</h3>
+          <ul>{getBack.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -57,17 +124,25 @@ const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
   .plan { display: flex; flex-direction: column; padding: 32px 28px; background: var(--white); border: 1px solid var(--rule); border-radius: 2px; }
   .plan.featured { border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--yellow); }
-  .flag { margin: 0 0 12px; font-size: 0.875rem; font-weight: 600; color: var(--slate); }
   .plan h2 { font-size: 2rem; }
-  .line { margin: 8px 0 0; color: var(--ink-soft); min-height: 3.2em; }
-  .price { margin: 24px 0 0; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--mute); font-variant-numeric: tabular-nums; }
+  .line { margin: 8px 0 0; color: var(--ink-soft); }
+  .price { margin: 24px 0 28px; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--mute); font-variant-numeric: tabular-nums; flex: 1; }
   .price b { font-family: var(--head); font-size: 2.75rem; color: var(--ink); margin-right: 4px; }
-  ul { margin: 20px 0 28px; padding-left: 1.1em; display: grid; gap: 8px; flex: 1; }
-  li::marker { color: var(--slate); }
   .plan .btn { align-self: flex-start; }
-  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 48px 0 0; }
-  .terms div { padding-top: 16px; border-top: 1px solid var(--rule); }
+  .split { display: grid; grid-template-columns: 7fr 5fr; gap: 40px 64px; margin-top: clamp(48px, 6vw, 72px); }
+  .split h3 { padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin-bottom: 4px; }
+  .ticks { list-style: none; margin: 0; padding: 0; }
+  .ticks li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--rule); position: relative; }
+  .ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--slate); font-weight: 700; }
+  .terms { margin: 0; }
+  .terms div { padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .terms dt { font-weight: 600; }
   .terms dd { margin: 4px 0 0; color: var(--ink-soft); }
-  @media (max-width: 900px) { .plans, .terms { grid-template-columns: 1fr; } .line { min-height: 0; } }
+  .stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+  .stakes h3 { padding-bottom: 14px; border-bottom: 2px solid currentColor; }
+  .lose { color: var(--oxblood); }
+  .win { color: var(--slate); }
+  .stakes ol, .stakes ul { margin: 0; padding-left: 1.3em; }
+  .stakes li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  @media (max-width: 900px) { .plans, .split, .stakes { grid-template-columns: 1fr; } }
 </style>

@@ -221,6 +221,37 @@ const faqs: Faq[] = [
     </div>
   </section>
 
+  <!-- Your website: we recommend, you decide -->
+  <section class="band site-rule">
+    <div class="wrap pair">
+      <div>
+        <h2>We never touch your website.</h2>
+        <p class="lede">Each Monday the brief recommends site fixes with the exact words to use. Your own web person makes them. Then we check the live site and tell you it worked.</p>
+      </div>
+      <div class="option">
+        <p class="tag">Or, once</p>
+        <h3>We AI-enable your site so you never have to mess with it again.</h3>
+        <p>Your site updates itself from the same weekly recommendations. It’s a one-time Flywheel Consulting project, kept separate so joining stays simple. Price to come.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing teaser -->
+  <section class="slate band tight">
+    <div class="wrap">
+      <div class="intro">
+        <h2>One integrator per market. Priced by territory.</h2>
+        <p>Your territory is a 25-mile circle around your shop. We turn away every other integrator inside it. It costs us sales, so it costs a bit more. No setup fee.</p>
+      </div>
+      <ul class="tiers">
+        <li><span>Small metro</span><b>$1,495</b><small>a month</small></li>
+        <li><span>Most metros</span><b>$1,995</b><small>a month</small></li>
+        <li><span>Top 25 metros</span><b>$2,995</b><small>a month</small></li>
+      </ul>
+      <p class="after"><a class="more" href="/pricing/">What’s included, and the deal both ways</a></p>
+    </div>
+  </section>
+
   <!-- How it starts -->
   <section class="band">
     <div class="wrap">
@@ -317,6 +348,19 @@ const faqs: Faq[] = [
   .stakes ul { list-style: none; margin: 0; padding: 0; }
   .stakes li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 1.1rem; }
   @media (max-width: 760px) { .stakes { grid-template-columns: 1fr; } }
+  .site-rule .lede { margin-top: 20px; }
+  .option { background: var(--bone); padding: clamp(24px, 3vw, 40px); border-left: 6px solid var(--yellow); }
+  .option .tag { margin: 0 0 8px; font-size: .875rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: .06em; }
+  .option h3 { margin-bottom: 12px; }
+  .option p:last-child { margin: 0; color: var(--ink-soft); }
+  .tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .tiers li { border-top: 2px solid var(--white); padding-top: 18px; display: grid; gap: 4px; }
+  .tiers span { font-weight: 600; }
+  .tiers b { font-family: var(--head); font-size: clamp(2.2rem, 4vw, 3rem); color: var(--yellow); line-height: 1.1; }
+  .tiers small { color: #e4e9ef; }
+  .slate .more { color: var(--white); }
+  .after { margin: 32px 0 0; }
+  @media (max-width: 700px) { .tiers { grid-template-columns: 1fr; } }
   .straight .lede { margin-top: 20px; max-width: 56ch; }
   .closing .lede { margin-top: 20px; max-width: 48ch; }
 </style>
