@@ -1,6 +1,6 @@
 ---
 // Home, light design (Dec 2026). Follows Henry's Paper file "Anti-agency homepage" (export v4).
-// Order: hero and the three front doors → how it works → the flywheel loop → the quiet parts →
+// Order: hero ($3,000 question) and the three doors → how it works → the flywheel loop → the quiet parts →
 // here's the deal → your crew is the content team → your website → agency vs. Flywheel → consulting →
 // pricing → questions → closing call.
 // Copy rules: no claim that posts are great, no claim that data never leaves, no unchecked numbers,
@@ -12,9 +12,9 @@ import type { Faq } from '../schema';
 const talkUrl = '/apply/';
 
 const doors = [
-  { n: 'Door 1', t: 'Your website', agency: 'holds the login.', fw: 'you hold the key.' },
-  { n: 'Door 2', t: 'Your Google listing', agency: 'posts when it remembers.', fw: 'fresh every week.' },
-  { n: 'Door 3', t: 'Your social', agency: 'stock rooms.', fw: 'your crew’s real jobs.' },
+  { n: '01', t: 'Your website', agency: 'holds the login.', fw: 'you hold the key.' },
+  { n: '02', t: 'Your Google listing', agency: 'posts when it remembers.', fw: 'fresh every week.' },
+  { n: '03', t: 'Your social', agency: 'stock rooms.', fw: 'your crew’s real jobs.' },
 ];
 
 const how = [
@@ -85,7 +85,7 @@ const faqs: Faq[] = [
 ];
 ---
 <Base
-  title="Flywheel · Take back your front door"
+  title="Flywheel · Marketing built by an integrator, for integrators"
   description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Monday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything, accounts in your own name and one integrator per market."
   faqs={faqs}
   cta={false}
@@ -94,11 +94,11 @@ const faqs: Faq[] = [
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Built inside Livewire · Richmond, VA · Since 1994</p>
-      <h1>Take back <span class="nb">your <span class="accent">front door.</span></span></h1>
+      <h1>You paid an agency $3,000 a month. <span class="accent">Can you name one job it brought in?</span></h1>
       <div class="hero-grid">
         <div>
           <p class="sub">Marketing built by an integrator, for integrators.</p>
-          <p class="lede">Your website, your Google listing and your social are your front door. Agencies hold the keys. <b>Flywheel hands them back.</b> Every Monday you get your real numbers, one next step for each and post ideas from your own jobs. You approve everything. Your accounts stay in your name.</p>
+          <p class="lede">Agencies send a monthly deck full of reach and impressions. Not phone calls. <b>Flywheel shows you what came in.</b> Every Monday you see how many people called, filled out a form or searched for you, with one next step for each. Posts come from your own jobs. You approve everything. Your accounts stay in your name.</p>
           <div class="actions">
             <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
             <a class="btn quiet" href="/how-it-works/">See a real brief</a>
@@ -275,7 +275,7 @@ const faqs: Faq[] = [
     <div class="wrap">
       <p class="eyebrow">Pricing</p>
       <div class="site-head">
-        <h2>One integrator per market. <span class="accent">Priced by territory.</span></h2>
+        <h2>Every agency that pitches you also pitches the guy down the road. <span class="accent">We take one integrator per market.</span></h2>
         <p>Your territory is a 25-mile circle around your shop. While you’re a member, we turn away every other integrator inside it. <b>No setup fee.</b></p>
       </div>
       <ul class="tiers">
@@ -312,7 +312,7 @@ const faqs: Faq[] = [
 
   /* hero */
   .hero { padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 80px); }
-  .hero h1 { font-size: clamp(3.4rem, 9.6vw, 8.6rem); }
+  .hero h1 { font-size: clamp(2.6rem, 6.6vw, 6.2rem); max-width: 15ch; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
   .sub { font-family: var(--head); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.12; margin: 0 0 24px; max-width: 22ch; }
   .hero .lede { max-width: 46ch; color: var(--ink-soft); }
