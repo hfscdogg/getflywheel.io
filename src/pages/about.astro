@@ -26,6 +26,17 @@ import PageHero from '../components/PageHero.astro';
     </div>
   </section>
 
+  <section class="band chapter">
+    <div class="wrap">
+      <p class="eyebrow">Chapter one</p>
+      <h2>Marketing is where we start. <span class="accent">It isn’t where we stop.</span></h2>
+      <div class="pair chapter-copy">
+        <p>Flywheel is a community of integrators, one per market. Every member makes it better. Each post you approve and each edit you make sharpens the ideas in every member’s Monday brief. Since nobody shares a market, what you teach never helps the shop across town.</p>
+        <p>We could try to fix everything at once. We won’t. Marketing is the job every owner pushes to tonight, so that’s chapter one. <b>We start with your marketing. Where it goes from there, members decide together.</b></p>
+      </div>
+    </div>
+  </section>
+
   <section class="bone band">
     <div class="wrap pair">
       <div class="prose">
@@ -49,4 +60,7 @@ import PageHero from '../components/PageHero.astro';
   .prose p { color: var(--ink-soft); }
   .prose .eyebrow { color: var(--amber-deep); }
   .pair { align-items: start; }
+  .chapter h2 { max-width: 18ch; font-size: clamp(2.4rem, 5vw, 4.4rem); margin-bottom: 32px; }
+  .chapter-copy p { color: var(--ink-soft); margin: 0; }
+  .chapter-copy b { color: var(--ink); }
 </style>
