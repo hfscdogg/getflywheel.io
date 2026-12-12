@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://www.getflywheel.io/',
   tagline: 'Marketing built by an integrator, for integrators',
   description:
-    'Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A plain-English brief every Monday, posts from your crew’s real jobs, owner approval on everything and one integrator per market.',
+    'Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A plain-English brief every Friday, posts from your crew’s real jobs, owner approval on everything and one integrator per market.',
   email: 'hello@getflywheel.io',
   pressEmail: 'press@getflywheel.io',
   location: 'Richmond, Virginia',

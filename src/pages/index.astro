@@ -21,7 +21,7 @@ const how = [
   { who: '01 · Your installer', t: 'Snaps a photo. Texts it in.', p: 'From the truck, by text or email. One line about the job is plenty.' },
   { who: '02 · Flywheel', t: 'Writes the post.', p: 'Built around what’s in the shot. No made-up details, no stock rooms.' },
   { who: '03 · You', t: 'Tap yes.', p: 'Approve, edit or say no. Nothing goes out without the owner.' },
-  { who: '04 · Every Monday', t: 'It posts. The brief shows who knocked.', p: 'Calls, forms and searches next to last week, with one next step each.' },
+  { who: '04 · Every Friday', t: 'It posts. The brief shows who knocked.', p: 'Calls, forms and searches next to last week, with one next step each.' },
 ];
 
 const quietParts = [
@@ -44,7 +44,7 @@ const wont = [
 const will = [
   'Help you pass the gut check when someone looks you up',
   'Show real jobs, a real crew and recent reviews, kept fresh every week',
-  'Tell you every Monday what’s working, in plain numbers',
+  'Tell you every Friday what’s working, in plain numbers',
 ];
 
 const crew = [
@@ -54,14 +54,14 @@ const crew = [
 ];
 
 const siteSteps = [
-  { who: '01 · Monday', t: 'The brief names the fix.', p: 'With the exact words to use, so nobody has to guess.' },
+  { who: '01 · Friday', t: 'The brief names the fix.', p: 'With the exact words to use, so nobody has to guess.' },
   { who: '02 · Your guy', t: 'Your web person makes it.', p: 'Keep who you have. They get the same list you do.' },
   { who: '03 · We check', t: 'We tell you it worked.', p: 'We check the live site and say so in next week’s brief.' },
 ];
 
 const compare = [
   { row: 'Who built it', agency: 'Marketers', fw: 'An integration firm' },
-  { row: 'How you hear from it', agency: 'A monthly deck', fw: 'A Monday brief with one next step per number' },
+  { row: 'How you hear from it', agency: 'A monthly deck', fw: 'A Friday brief with one next step per number' },
   { row: 'Where posts come from', agency: 'Stock photos and templates', fw: 'Your crew’s photos from real jobs' },
   { row: 'Who says yes', agency: 'Often nobody asks', fw: 'You approve before anything goes out' },
   { row: 'Who holds the keys', agency: 'They do', fw: 'You do. You grant access like you would to an agency, and take it back any time' },
@@ -86,7 +86,7 @@ const faqs: Faq[] = [
 ---
 <Base
   title="Flywheel · Marketing built by an integrator, for integrators"
-  description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Monday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything, accounts in your own name and one integrator per market."
+  description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Friday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything, accounts in your own name and one integrator per market."
   faqs={faqs}
   cta={false}
 >
@@ -98,12 +98,12 @@ const faqs: Faq[] = [
       <div class="hero-grid">
         <div>
           <p class="sub">Marketing built by an integrator, for integrators.</p>
-          <p class="lede">Agencies send a monthly deck full of reach and impressions. Not phone calls. <b>Flywheel shows you what came in.</b> Every Monday you see how many people called, filled out a form or searched for you, with one next step for each. Posts come from your own jobs. You approve everything. Your accounts stay in your name.</p>
+          <p class="lede">Agencies send a monthly deck full of reach and impressions. Not phone calls. <b>Flywheel shows you what came in.</b> Every Friday you see how many people called, filled out a form or searched for you, with one next step for each. Posts come from your own jobs. You approve everything. Your accounts stay in your name.</p>
           <div class="actions">
             <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
             <a class="btn quiet" href="/how-it-works/">See a real brief</a>
           </div>
-          <p class="note">No agency. No account manager. An integrator who still runs it every Monday.</p>
+          <p class="note">No agency. No account manager. An integrator who still runs it every Friday.</p>
         </div>
         <figure class="photo hero-photo">
           <img src="/photos/technician-ceiling.jpg" alt="A technician installing equipment in a ceiling" width="1000" height="550" fetchpriority="high" />
@@ -144,7 +144,7 @@ const faqs: Faq[] = [
         </li>
         <li>
           <div class="mock dark">
-            <div class="brief"><span class="bk">Monday brief</span><strong>Who knocked this week</strong><span class="row">Calls<i style="width:46%"></i></span><span class="row">Forms<i style="width:30%"></i></span><span class="row">Searches<i style="width:64%"></i></span><span class="next">Next step: reply to the two open forms by noon.</span></div>
+            <div class="brief"><span class="bk">Friday brief</span><strong>Who knocked this week</strong><span class="row">Calls<i style="width:46%"></i></span><span class="row">Forms<i style="width:30%"></i></span><span class="row">Searches<i style="width:64%"></i></span><span class="next">Next step: reply to the two open forms by noon.</span></div>
           </div>
           <p class="who">{how[3].who}</p><h3>{how[3].t}</h3><p>{how[3].p}</p>
         </li>
@@ -174,7 +174,7 @@ const faqs: Faq[] = [
       <div>
         <p class="eyebrow">Why it’s called Flywheel</p>
         <h2>It gets better every week. <span class="accent">So do you.</span></h2>
-        <p class="lede">Every post you approve and every edit you make teaches Flywheel what works for an integrator. Every member’s results do the same. So the ideas in your brief get sharper every Monday, built on what’s working for firms like yours.</p>
+        <p class="lede">Every post you approve and every edit you make teaches Flywheel what works for an integrator. Every member’s results do the same. So the ideas in your brief get sharper every Friday, built on what’s working for firms like yours.</p>
         <p class="callout"><b>Shared lessons, never shared with your rival.</b> One integrator per market, so what you teach it never helps the shop across town.</p>
       </div>
     </div>
@@ -295,7 +295,7 @@ const faqs: Faq[] = [
     <div class="wrap">
       <p class="eyebrow ink">20 minutes with Henry</p>
       <h2>Talk to an integrator, not a sales rep.</h2>
-      <p class="lede">Bring your last agency report. We’ll show you what your Monday brief would say instead.</p>
+      <p class="lede">Bring your last agency report. We’ll show you what your Friday brief would say instead.</p>
       <div class="actions">
         <a class="btn" href={talkUrl} data-track="cta_click" data-label="Book a call (closing band)">Book a call</a>
       </div>
