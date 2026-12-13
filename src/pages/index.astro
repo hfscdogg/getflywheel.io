@@ -54,9 +54,9 @@ const crew = [
 ];
 
 const siteSteps = [
-  { who: '01 · Friday', t: 'The brief names the fix.', p: 'With the exact words to use, so nobody has to guess.' },
-  { who: '02 · Your guy', t: 'Your web person makes it.', p: 'Keep who you have. They get the same list you do.' },
-  { who: '03 · We check', t: 'We tell you it worked.', p: 'We check the live site and say so in next week’s brief.' },
+  { who: '01 · We rebuild it', t: 'Pixel for pixel.', p: 'Your site looks the same. It just runs on AI now.' },
+  { who: '02 · You ask', t: 'Change it by asking.', p: 'Tell AI what you want changed in plain words. No logins and no waiting.' },
+  { who: '03 · We keep it current', t: 'Flywheel keeps it up to date.', p: 'You never have to mess with it again.' },
 ];
 
 const compare = [
@@ -243,15 +243,15 @@ const faqs: Faq[] = [
     <div class="wrap">
       <p class="eyebrow">Your website</p>
       <div class="site-head">
-        <h2>We never touch <span class="accent">your website.</span></h2>
-        <p>Your site stays yours. We recommend. You decide. Your web person does the work.</p>
+        <h2>No WordPress. <span class="accent">No web guy.</span></h2>
+        <p>We rebuild your site so you run it yourself by just asking AI.</p>
       </div>
       <div class="site-grid">
         {siteSteps.map((s) => <div class="step"><p class="who">{s.who}</p><h3>{s.t}</h3><p>{s.p}</p></div>)}
         <div class="option">
-          <p class="who">Or, once · Flywheel Consulting</p>
-          <h3>We AI-enable your site so you never have to mess with it again.</h3>
-          <p>A one-time project, separate from the subscription. Price to come.</p>
+          <p class="who">Once · Flywheel Consulting</p>
+          <h3>A one-off project, quoted on its own.</h3>
+          <p>Not part of the subscription.</p>
         </div>
       </div>
     </div>
