@@ -17,7 +17,7 @@ const tiers = [
 ];
 
 const included = [
-  'A plain-English brief every Monday, with real numbers and a next step for each',
+  'A plain-English brief every Friday, with real numbers and a next step for each',
   'Posts drafted from your crew’s job photos, for you to approve',
   'Fixes for your website and Google profile, with the exact words to use',
   'Lessons from members in other markets',
@@ -37,15 +37,33 @@ const give = [
   'Results shared with the network, with names removed',
   'A 15-minute feedback call each quarter',
   'A testimonial after 90 days, if the numbers moved',
-  'Referrals to integrators in other cities. One free month for each one that signs.',
+  'Referrals to integrators in other cities. Each one that joins takes money off your dues every month.',
   'Keep your territory active. After 60 days unpaid or silent, it opens back up.',
 ];
 
 const getBack = [
   'No other integrator within 25 miles while you’re a member',
-  'A brief every Monday. If we miss two in a row, you can leave with no fee.',
+  'A brief every Friday. If we miss two in a row, you can leave with no fee.',
   'Your price is locked for the term',
   'You own everything we make. Your website stays yours: we recommend, you decide.',
+];
+
+// Member referral credit (Henry, Dec 13 2026; Referral credit model tab of the Flywheel pro forma).
+// 15% of the smaller of what the two firms actually pay each month (intro rates count; Henry, Dec 13), paid as a credit on the referrer's own dues while the
+// referred firm stays paid up, capped at the referrer's own fee. The founding three are not in the program.
+const REF_RATE = 0.15;
+const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const [small, most, top] = tiers.map((t) => t.price);
+const refExamples = [
+  { you: 'Most metros', them: 'Most metros', credit: REF_RATE * Math.min(most, most) },
+  { you: 'Most metros', them: 'Small metro', credit: REF_RATE * Math.min(most, small) },
+  { you: 'Small metro', them: 'Top 25 metro', credit: REF_RATE * Math.min(small, top) },
+];
+const freeAt = Math.ceil(1 / REF_RATE);
+const refSteps = [
+  { t: 'Send us an integrator', p: 'Any firm in a market other than yours. We check the territory is open and do the selling.' },
+  { t: 'They join', p: 'Your credit starts with their first paid month.' },
+  { t: 'Your dues go down', p: `You get ${REF_RATE * 100}% of the smaller of what you each pay a month off your own bill, every month they stay a member.` },
 ];
 
 const faqs: Faq[] = [
@@ -53,7 +71,8 @@ const faqs: Faq[] = [
   { q: 'How long is the commitment?', a: 'We’re still setting the first term. We’ll tell you before you sign, and it’s month to month after that.' },
   { q: 'What’s my territory?', a: 'A 25-mile circle around your shop. We turn away every other integrator inside it while you’re a member.' },
   { q: 'Why does one integrator per market cost more?', a: 'Because it costs us sales. Agencies happily sell to the shop across town. We don’t, and we say so.' },
-  { q: 'Will you change my website?', a: 'No. Each Monday we recommend fixes with the exact words. Your web person makes them, and we check the live site and tell you it worked. If you want a site that updates itself, that’s a one-time Flywheel Consulting project.' },
+  { q: 'How does the referral credit work?', a: `Each firm you refer takes ${REF_RATE * 100}% of the smaller of what you each pay a month off your own dues, every month they stay paid up. Refer about ${freeAt} firms on your tier and your membership is free. The credit stops at your own fee, so it never turns into a payout.` },
+  { q: 'Will you change my website?', a: 'Not as part of the subscription. Each Friday brief sends you the fixes to make yourself. As a one-off Flywheel Consulting project, we can rebuild your site so those fixes go in automatically.' },
 ];
 
 const offers = tiers.map((t) => ({
@@ -117,6 +136,25 @@ const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name
     </div>
   </section>
 
+  <section class="band" id="referrals" aria-labelledby="ref-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="kicker">Member referrals</p>
+        <h2 id="ref-title">Bring in a firm. Pay less every month.</h2>
+        <p>Every integrator you send us takes money off your own dues for as long as they stay a member. Refer about {freeAt} firms on your tier and your membership is free.</p>
+      </div>
+      <ol class="refsteps">
+        {refSteps.map((s, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.p}</p></li>)}
+      </ol>
+      <table class="reftable">
+        <caption>What one referral is worth each month</caption>
+        <thead><tr><th scope="col">Your plan</th><th scope="col">Their plan</th><th scope="col">Your monthly credit</th></tr></thead>
+        <tbody>{refExamples.map((e) => <tr><td>{e.you}</td><td>{e.them}</td><td>{usd(e.credit)}</td></tr>)}</tbody>
+      </table>
+      <p class="fine">The credit is based on what each firm actually pays. It comes off your own bill and stops at your own fee. It ends when the firm you referred stops paying. The three founding firms are not part of the program.</p>
+    </div>
+  </section>
+
   <FaqList faqs={faqs} />
 </Base>
 
@@ -134,6 +172,18 @@ const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name
   .ticks { list-style: none; margin: 0; padding: 0; }
   .ticks li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--rule); position: relative; }
   .ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--slate); font-weight: 700; }
+  .refsteps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .refsteps li { padding: 24px 0 0; border-top: 2px solid var(--ink); }
+  .refsteps .n { font-family: var(--head); font-size: 1.5rem; color: var(--slate); }
+  .refsteps h3 { margin: 8px 0 6px; }
+  .refsteps p { margin: 0; color: var(--ink-soft); }
+  .reftable { width: 100%; max-width: 720px; margin-top: 48px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .reftable caption { text-align: left; font-weight: 600; padding-bottom: 12px; }
+  .reftable th, .reftable td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
+  .reftable th { border-bottom: 2px solid var(--ink); font-weight: 600; }
+  .reftable td:last-child { font-weight: 700; }
+  .fine { margin-top: 20px; color: var(--mute); max-width: 720px; }
+  @media (max-width: 760px) { .refsteps { grid-template-columns: 1fr; } }
   .terms { margin: 0; }
   .terms div { padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .terms dt { font-weight: 600; }

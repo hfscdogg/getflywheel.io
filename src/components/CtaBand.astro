@@ -1,25 +1,22 @@
 ---
-// The closing call to action, and the founding-seat count it rests on.
+// The closing call to action. The founding three are set (Dec 13 2026); everyone else joins as a member.
 import { SITE } from '../site';
-const open = SITE.seats.total - SITE.seats.committed;
 const seats = [
   { name: 'Livewire', note: 'Client zero, Richmond', taken: true },
   { name: 'Founding firm', note: 'Named at launch', taken: true },
   { name: 'Founding firm', note: 'Named at launch', taken: true },
-  { name: 'Seat four', note: 'Open', taken: false },
-  { name: 'Seat five', note: 'Open', taken: false },
 ];
 ---
 <section class="cta yellow band" aria-labelledby="cta-title">
   <div class="wrap grid">
     <div>
-      <h2 id="cta-title">{open === 2 ? 'Two' : open} founding seats are left.</h2>
-      <p class="lede">Founding firms get their metro to themselves for 12 months, lifetime pricing, a vote on what gets built next and referral income on every firm they bring in. The window closes at launch.</p>
+      <h2 id="cta-title">The founding three are set.</h2>
+      <p class="lede">Every other firm joins as a member, one per market. Members earn <a href="/pricing/#referrals">an ongoing credit</a> for every firm they refer.</p>
       <div class="actions">
-        <a class="btn" href={SITE.applyUrl} data-track="cta_click" data-label="Apply (closing band)">Apply for a founding seat</a>
+        <a class="btn" href={SITE.applyUrl} data-track="cta_click" data-label="Apply (closing band)">Apply to join</a>
       </div>
     </div>
-    <ol class="seats" aria-label="Founding seats">
+    <ol class="seats" aria-label="Founding firms">
       {seats.map((s) => (
         <li class:list={{ open: !s.taken }}>
           <img src="/brand/wheel-ink.png" alt="" width="28" height="29" loading="lazy" />

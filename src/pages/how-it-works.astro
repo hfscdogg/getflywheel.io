@@ -9,14 +9,14 @@ import type { Faq } from '../schema';
 const start = [
   { t: 'A 30-minute call.', p: 'The work you want, the towns you serve, the brands you sell and the jobs you turn down.' },
   { t: 'Give us access.', p: 'Add Flywheel to Google Analytics, Search Console and your Google Business Profile, the same way you would an agency. We send a short checklist. That’s most of the work on your end.' },
-  { t: 'Your first Monday brief.', p: 'Real numbers, one next step for each and post ideas from your own jobs.' },
+  { t: 'Your first Friday brief.', p: 'Real numbers, one next step for each and post ideas from your own jobs.' },
 ];
 
 const week = [
   { who: 'Any day', t: 'Your crew texts in photos.', p: 'Phone photos and short clips from the job. One line about it is plenty.' },
   { who: 'Same week', t: 'Flywheel drafts the posts.', p: 'Built around what’s in the shot. No made-up details, no stock rooms.' },
   { who: 'When it suits you', t: 'You approve, edit or say no.', p: 'Nothing goes out without the owner’s yes. Your edits teach it how you talk.' },
-  { who: 'Every Monday', t: 'The brief.', p: 'Calls, forms and searches next to last week, one next step each and the site fixes with the exact words.' },
+  { who: 'Every Friday', t: 'The brief.', p: 'Calls, forms and searches next to last week, one next step each and the site fixes with the exact words.' },
 ];
 
 const asks = [
@@ -27,20 +27,20 @@ const asks = [
 ];
 
 const faqs: Faq[] = [
-  { q: 'Do I need new software?', a: 'No. Your crew texts photos. You approve drafts from your phone. The brief arrives on Monday.' },
-  { q: 'Will you change my website?', a: 'No. The brief recommends fixes with the exact words. Your web person makes them, and we check the live site and tell you it worked.' },
+  { q: 'Do I need new software?', a: 'No. Your crew texts photos. You approve drafts from your phone. The brief arrives on Friday.' },
+  { q: 'Will you change my website?', a: 'Not as part of the subscription. Each Friday brief sends you the fixes to make yourself. As a one-off Flywheel Consulting project, we can rebuild your site so those fixes go in automatically.' },
   { q: 'Who can see my data?', a: 'Flywheel reads your accounts through the access you grant, and its software uses that to write your brief and your drafts. The access shows up in your own accounts, and you can remove it any time.' },
   { q: 'What if a week is bad?', a: 'The brief says so, and says what to try next. Bad weeks are part of the point.' },
 ];
 ---
 <Base
   title="How it works"
-  description="How Flywheel works: a 30-minute call, access to your Google accounts the way you'd give an agency, then a plain-English brief every Monday and posts drafted from your crew's job photos for you to approve."
+  description="How Flywheel works: a 30-minute call, access to your Google accounts the way you'd give an agency, then a plain-English brief every Friday and posts drafted from your crew's job photos for you to approve."
   crumbs={[{ name: 'How it works', url: '/how-it-works/' }]}
   faqs={faqs}
   cta={false}
 >
-  <PageHero crumb="How it works" title="Join like you’d hire an agency. Minus the agency." lede="You give us access the way you would an agency. Then your crew snaps photos, we write, you tap yes and every Monday you see who knocked." />
+  <PageHero crumb="How it works" title="Join like you’d hire an agency. Minus the agency." lede="You give us access the way you would an agency. Then your crew snaps photos, we write, you tap yes and every Friday you see who knocked." />
 
   <section class="band">
     <div class="wrap">
@@ -61,7 +61,7 @@ const faqs: Faq[] = [
   <section class="band" id="brief">
     <div class="wrap brief-grid">
       <div>
-        <p class="eyebrow">The Monday brief</p>
+        <p class="eyebrow">The Friday brief</p>
         <h2 class="h">Plain English. Real numbers. One next step each.</h2>
         <p class="lede">Written for the owner, not the marketer. Short enough to read in the truck. The details sit underneath for whoever wants them.</p>
       </div>

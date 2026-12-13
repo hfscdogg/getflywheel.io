@@ -3,13 +3,14 @@ export const SITE = {
   url: 'https://www.getflywheel.io/',
   tagline: 'Marketing built by an integrator, for integrators',
   description:
-    'Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A plain-English brief every Monday, posts from your crew’s real jobs, owner approval on everything and one integrator per market.',
+    'Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A plain-English brief every Friday, posts from your crew’s real jobs, owner approval on everything and one integrator per market.',
   email: 'hello@getflywheel.io',
   pressEmail: 'press@getflywheel.io',
   location: 'Richmond, Virginia',
   applyUrl: '/apply/',
-  // Founding window: three of five committed (partner deck, Aug 2026). Update as seats close.
-  seats: { total: 5, committed: 3 },
+  // Founding Three (Henry, Dec 13 2026): Livewire plus two partner firms. No open founding seats;
+  // every other firm joins as a member through the referral program.
+  seats: { total: 3, committed: 3 },
   // Left empty until a GA4 property exists for getflywheel.io; the first-party journey events still fire.
   ga4: '',
   nav: [

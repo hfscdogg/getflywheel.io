@@ -21,7 +21,7 @@ const how = [
   { who: '01 · Your installer', t: 'Snaps a photo. Texts it in.', p: 'From the truck, by text or email. One line about the job is plenty.' },
   { who: '02 · Flywheel', t: 'Writes the post.', p: 'Built around what’s in the shot. No made-up details, no stock rooms.' },
   { who: '03 · You', t: 'Tap yes.', p: 'Approve, edit or say no. Nothing goes out without the owner.' },
-  { who: '04 · Every Monday', t: 'It posts. The brief shows who knocked.', p: 'Calls, forms and searches next to last week, with one next step each.' },
+  { who: '04 · Every Friday', t: 'It posts. The brief shows who knocked.', p: 'Calls, forms and searches next to last week, with one next step each.' },
 ];
 
 const quietParts = [
@@ -44,7 +44,7 @@ const wont = [
 const will = [
   'Help you pass the gut check when someone looks you up',
   'Show real jobs, a real crew and recent reviews, kept fresh every week',
-  'Tell you every Monday what’s working, in plain numbers',
+  'Tell you every Friday what’s working, in plain numbers',
 ];
 
 const crew = [
@@ -54,14 +54,14 @@ const crew = [
 ];
 
 const siteSteps = [
-  { who: '01 · Monday', t: 'The brief names the fix.', p: 'With the exact words to use, so nobody has to guess.' },
-  { who: '02 · Your guy', t: 'Your web person makes it.', p: 'Keep who you have. They get the same list you do.' },
-  { who: '03 · We check', t: 'We tell you it worked.', p: 'We check the live site and say so in next week’s brief.' },
+  { who: '01 · We rebuild it', t: 'Pixel for pixel.', p: 'Your site looks the same. It just runs on AI now.' },
+  { who: '02 · You ask', t: 'Change it by asking.', p: 'Tell AI what you want changed in plain words. No logins and no waiting.' },
+  { who: '03 · We keep it current', t: 'Flywheel keeps it up to date.', p: 'You never have to mess with it again.' },
 ];
 
 const compare = [
   { row: 'Who built it', agency: 'Marketers', fw: 'An integration firm' },
-  { row: 'How you hear from it', agency: 'A monthly deck', fw: 'A Monday brief with one next step per number' },
+  { row: 'How you hear from it', agency: 'A monthly deck', fw: 'A Friday brief with one next step per number' },
   { row: 'Where posts come from', agency: 'Stock photos and templates', fw: 'Your crew’s photos from real jobs' },
   { row: 'Who says yes', agency: 'Often nobody asks', fw: 'You approve before anything goes out' },
   { row: 'Who holds the keys', agency: 'They do', fw: 'You do. You grant access like you would to an agency, and take it back any time' },
@@ -86,24 +86,24 @@ const faqs: Faq[] = [
 ---
 <Base
   title="Flywheel · Marketing built by an integrator, for integrators"
-  description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Monday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything, accounts in your own name and one integrator per market."
+  description="Flywheel is marketing for custom integration firms, built inside Livewire, a working integrator. A Friday brief with your real numbers and one next step each, posts from your own crew's jobs, owner approval on everything, accounts in your own name and one integrator per market."
   faqs={faqs}
   cta={false}
 >
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Built inside Livewire · Richmond, VA · Since 1994</p>
+      <p class="eyebrow">Built inside Livewire · Richmond, VA · Since 2002</p>
       <h1>You paid an agency $3,000 a month. <span class="accent">Can you name one job it brought in?</span></h1>
       <div class="hero-grid">
         <div>
           <p class="sub">Marketing built by an integrator, for integrators.</p>
-          <p class="lede">Agencies send a monthly deck full of reach and impressions. Not phone calls. <b>Flywheel shows you what came in.</b> Every Monday you see how many people called, filled out a form or searched for you, with one next step for each. Posts come from your own jobs. You approve everything. Your accounts stay in your name.</p>
+          <p class="lede">Agencies send a monthly deck full of reach and impressions. Not phone calls. <b>Flywheel shows you what came in.</b> Every Friday you see how many people called, filled out a form or searched for you, with one next step for each. Posts come from your own jobs. You approve everything. Your accounts stay in your name.</p>
           <div class="actions">
-            <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
+            <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Apply to be a founding member (hero)">Apply to be a founding member</a>
             <a class="btn quiet" href="/how-it-works/">See a real brief</a>
           </div>
-          <p class="note">No agency. No account manager. An integrator who still runs it every Monday.</p>
+          <p class="note">No agency. No account manager. An integrator who still runs it every Friday.</p>
         </div>
         <figure class="photo hero-photo">
           <img src="/photos/technician-ceiling.jpg" alt="A technician installing equipment in a ceiling" width="1000" height="550" fetchpriority="high" />
@@ -118,38 +118,28 @@ const faqs: Faq[] = [
   <!-- How it works -->
   <section class="band how" id="how">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <div class="how-head">
-        <h2>Your crew snaps.<br />We write.<br /><span class="accent">You tap yes.</span></h2>
-        <p>No new app. No logins to learn. Your techs already take photos on the job. That’s the only thing we ask of them.</p>
-      </div>
-      <ol class="how-steps">
-        <li>
-          <div class="mock">
-            <div class="phone"><span class="to">To: Flywheel</span><span class="shot"></span><span class="bubble">Theater done in Midlothian. Lights up tonight.</span></div>
-          </div>
-          <p class="who">{how[0].who}</p><h3>{how[0].t}</h3><p>{how[0].p}</p>
-        </li>
-        <li>
-          <div class="mock">
-            <div class="draft"><span class="dhead"><i></i>Draft post</span><span class="shot"></span><span class="cap">Lights up for the first time in this Midlothian theater. Our crew wired it start to finish.</span><span class="line"></span><span class="line short"></span></div>
-          </div>
-          <p class="who">{how[1].who}</p><h3>{how[1].t}</h3><p>{how[1].p}</p>
-        </li>
-        <li>
-          <div class="mock">
-            <div class="approve"><span>1 post ready for your okay</span><span class="btns"><b>Approve</b><em>Edit</em><s>No</s></span></div>
-          </div>
-          <p class="who">{how[2].who}</p><h3>{how[2].t}</h3><p>{how[2].p}</p>
-        </li>
-        <li>
-          <div class="mock dark">
-            <div class="brief"><span class="bk">Monday brief</span><strong>Who knocked this week</strong><span class="row">Calls<i style="width:46%"></i></span><span class="row">Forms<i style="width:30%"></i></span><span class="row">Searches<i style="width:64%"></i></span><span class="next">Next step: reply to the two open forms by noon.</span></div>
-          </div>
-          <p class="who">{how[3].who}</p><h3>{how[3].t}</h3><p>{how[3].p}</p>
-        </li>
-      </ol>
-      <p class="mock-note">Example screens. Not real customer data.</p>
+      <p class="eyebrow center">How it works</p>
+      <h2 class="how-title">One member’s fix reaches every member.</h2>
+      <figure class="onefix" aria-label="How Flywheel works: one member finds a fix, we build it into the shared kitchen, and every member gets it.">
+        <ol class="beats">
+          <li>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="56" fill="#FFC600" stroke="#121212" stroke-width="3"/><path d="M100 70v6M100 124v6M70 100h6M124 100h6" stroke="#121212" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="14" fill="#121212"/></svg>
+            <h3>One member finds a fix</h3>
+          </li>
+          <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h58M50 3l10 9-10 9"/></svg></li>
+          <li>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 36l55 32v64l-55 32-55-32V68z" fill="#121212"/><circle cx="100" cy="100" r="18" fill="#FFC600"/></svg>
+            <h3>We build it into the kitchen</h3>
+          </li>
+          <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h58M50 3l10 9-10 9"/></svg></li>
+          <li>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="#FFC600" stroke="#121212" stroke-width="3"><circle cx="100" cy="40" r="22"/><circle cx="157" cy="82" r="22"/><circle cx="135" cy="150" r="22"/><circle cx="65" cy="150" r="22"/><circle cx="43" cy="82" r="22"/></g><circle cx="100" cy="100" r="10" fill="#121212"/></svg>
+            <h3>Every member gets it</h3>
+          </li>
+        </ol>
+        <figcaption>Marketing is chapter one. More chapters to come.</figcaption>
+      </figure>
+      <p class="center"><a class="plain" href="/how-it-works/">See how it works, step by step</a></p>
     </div>
   </section>
 
@@ -174,7 +164,7 @@ const faqs: Faq[] = [
       <div>
         <p class="eyebrow">Why it’s called Flywheel</p>
         <h2>It gets better every week. <span class="accent">So do you.</span></h2>
-        <p class="lede">Every post you approve and every edit you make teaches Flywheel what works for an integrator. Every member’s results do the same. So the ideas in your brief get sharper every Monday, built on what’s working for firms like yours.</p>
+        <p class="lede">Every post you approve and every edit you make teaches Flywheel what works for an integrator. Every member’s results do the same. So the ideas in your brief get sharper every Friday, built on what’s working for firms like yours.</p>
         <p class="callout"><b>Shared lessons, never shared with your rival.</b> One integrator per market, so what you teach it never helps the shop across town.</p>
       </div>
     </div>
@@ -191,8 +181,8 @@ const faqs: Faq[] = [
       <div class="loudest">
         <div>
           <p class="num">10 · The loudest one</p>
-          <h3>They sell you a 10‑foot wall. Then they sell your competitor an <span class="hi">11‑foot ladder.</span></h3>
-          <p>Google cashes both checks. Same agency, same town, and they’ll happily arm the shop across the street with what they learned from you.</p>
+          <h3>Stop buying ladders from <span class="hi">the people building walls.</span></h3>
+          <p>Agencies and vendors get paid every time you and your competitor out-spend each other.</p>
         </div>
         <p class="promise"><span>Flywheel</span>One integrator per market. We won’t work for the shop across town.</p>
       </div>
@@ -243,15 +233,15 @@ const faqs: Faq[] = [
     <div class="wrap">
       <p class="eyebrow">Your website</p>
       <div class="site-head">
-        <h2>We never touch <span class="accent">your website.</span></h2>
-        <p>Your site stays yours. We recommend. You decide. Your web person does the work.</p>
+        <h2>No WordPress. <span class="accent">No web guy.</span></h2>
+        <p>We rebuild your site so you run it yourself by just asking AI.</p>
       </div>
       <div class="site-grid">
         {siteSteps.map((s) => <div class="step"><p class="who">{s.who}</p><h3>{s.t}</h3><p>{s.p}</p></div>)}
         <div class="option">
-          <p class="who">Or, once · Flywheel Consulting</p>
-          <h3>We AI-enable your site so you never have to mess with it again.</h3>
-          <p>A one-time project, separate from the subscription. Price to come.</p>
+          <p class="who">Once · Flywheel Consulting</p>
+          <h3>A one-off project, quoted on its own.</h3>
+          <p>Not part of the subscription.</p>
         </div>
       </div>
     </div>
@@ -267,6 +257,27 @@ const faqs: Faq[] = [
         <tbody>{compare.map((c) => <tr><th scope="row">{c.row}</th><td>{c.agency}</td><td class="fw">{c.fw}</td></tr>)}</tbody>
       </table>
       <p class="consult-strip"><span>Flywheel Consulting</span>Want your own data warehouse or a custom build? That’s a separate, one-off project. The subscription never needs it. <a href="/consulting/">See consulting</a></p>
+    </div>
+  </section>
+
+  <!-- How it started -->
+  <section class="band started">
+    <div class="wrap">
+      <p class="eyebrow">How it started</p>
+      <h2>Started inside one integration firm. <span class="accent">Three firms use it now.</span></h2>
+      <ol class="timeline">
+        <li><p class="when">2002</p><h3>Livewire opens in Richmond, Virginia.</h3></li>
+        <li><p class="when">2025</p><h3>Flywheel starts inside Livewire to run its own marketing.</h3></li>
+        <li><p class="when">Oct 2026</p><h3>SoundVision and Partner Technology join as the first member firms.</h3></li>
+        <li class="now"><p class="when">Now</p><h3>New members join, one per market.</h3></li>
+      </ol>
+      <p class="eyebrow mute">The first three firms</p>
+      <!-- Logos load from each firm's own site for this draft. Save copies into public/partners/ before launch. -->
+      <ul class="logos">
+        <li><img src="https://www.getlivewire.com/images/2023/01/logosec.png" alt="Livewire" loading="lazy" /></li>
+        <li><img src="https://www.partnertechnology.net/images/logo/logo-white.png" alt="Partner Technology" loading="lazy" /></li>
+        <li><img src="https://static.wixstatic.com/media/1b270e_77b0795101b544788f98c22cca45fe28~mv2.png/v1/crop/x_0,y_17,w_1080,h_277/fill/w_1080,h_277,al_c,q_90/Untitled%20(16).png" alt="SoundVision" loading="lazy" /></li>
+      </ul>
     </div>
   </section>
 
@@ -295,9 +306,9 @@ const faqs: Faq[] = [
     <div class="wrap">
       <p class="eyebrow ink">20 minutes with Henry</p>
       <h2>Talk to an integrator, not a sales rep.</h2>
-      <p class="lede">Bring your last agency report. We’ll show you what your Monday brief would say instead.</p>
+      <p class="lede">Bring your last agency report. We’ll show you what your Friday brief would say instead.</p>
       <div class="actions">
-        <a class="btn" href={talkUrl} data-track="cta_click" data-label="Book a call (closing band)">Book a call</a>
+        <a class="btn" href={talkUrl} data-track="cta_click" data-label="Apply to be a founding member (closing band)">Apply to be a founding member</a>
       </div>
     </div>
   </section>
@@ -328,39 +339,32 @@ const faqs: Faq[] = [
 
   /* how */
   .how { border-top: 1px solid var(--rule); }
-  .how-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
-  .how-head p { color: var(--ink-soft); font-size: 1.1rem; margin: 0; }
-  .how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .how-steps h3 { margin-bottom: 8px; }
-  .how-steps p { color: var(--mute); margin: 0; }
-  .how-steps .who { margin-top: 20px; }
-  .mock { aspect-ratio: 1 / 1; background: var(--bone); display: grid; place-items: center; overflow: hidden; font-size: .8rem; }
-  .mock.dark { background: var(--ink); color: var(--white); }
-  .phone { width: 62%; height: 92%; align-self: end; border: 6px solid var(--ink); border-bottom: 0; border-radius: 24px 24px 0 0; background: var(--white); display: flex; flex-direction: column; gap: 8px; padding: 10px; }
-  .phone .to { font-family: var(--mono); font-size: .65rem; text-align: center; color: var(--mute); }
+  .center { text-align: center; }
+  .how-title { text-align: center; max-width: 22ch; margin: 0 auto clamp(32px, 4vw, 56px); }
+  .onefix { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+  .beats { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; justify-content: center; gap: 24px; width: 100%; }
+  .beats li { flex: 1 1 0; max-width: 300px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .beats li svg { width: 160px; height: 160px; }
+  .beats h3 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.7rem); }
+  .beats .arrow { flex: 0 0 56px; padding-top: 68px; }
+  .beats .arrow svg { width: 56px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .onefix figcaption { font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-deep); text-align: center; }
+  .how .plain { display: inline-block; margin-top: 28px; }
+  @media (max-width: 860px) { .beats { flex-direction: column; align-items: center; } .beats .arrow { padding-top: 0; transform: rotate(90deg); flex-basis: auto; } }
+
+  /* how it started */
+  .started { border-top: 1px solid var(--rule); }
+  .timeline { list-style: none; margin: clamp(32px, 4vw, 48px) 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--ink); }
+  .timeline li { padding-top: 24px; position: relative; }
+  .timeline li::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  .timeline li.now::before { background: var(--yellow); border: 2px solid var(--ink); }
+  .timeline h3 { font-size: 1.25rem; margin: 0; }
+  .when { font-family: var(--mono); font-size: .85rem; color: var(--amber-deep); margin: 0 0 8px; text-transform: uppercase; }
+  .logos { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .logos li { background: var(--ink); border-radius: 6px; min-height: 120px; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .logos img { max-height: 64px; max-width: 70%; width: auto; height: auto; object-fit: contain; }
+  @media (max-width: 860px) { .timeline, .logos { grid-template-columns: 1fr; } }
   .shot { display: block; background: var(--navy); border-radius: 10px; flex: 1; min-height: 60px; }
-  .phone .bubble { background: var(--yellow); border-radius: 10px; padding: 8px; font-size: .72rem; line-height: 1.3; }
-  .draft { width: 78%; background: var(--white); border: 1px solid var(--rule); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-  .dhead { font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .dhead i { width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); display: inline-block; }
-  .draft .shot { border-radius: 0; min-height: 70px; }
-  .cap { font-size: .7rem; line-height: 1.35; }
-  .line { height: 4px; background: var(--rule); }
-  .line.short { width: 60%; }
-  .approve { text-align: center; display: grid; gap: 12px; }
-  .btns { display: flex; gap: 6px; justify-content: center; }
-  .btns b, .btns em, .btns s { font-style: normal; text-decoration: none; padding: 8px 12px; border: 2px solid var(--ink); font-weight: 700; }
-  .btns b { background: var(--ink); color: var(--white); }
-  .btns s { border-color: var(--rule); color: var(--mute); }
-  .brief { width: 82%; display: grid; gap: 8px; }
-  .bk { font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
-  .brief strong { font-family: var(--head); font-size: 1.05rem; line-height: 1.1; }
-  .brief .row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #333; padding-top: 6px; color: #bdbcb7; }
-  .brief .row i { height: 6px; background: var(--yellow); display: block; }
-  .brief .next { font-size: .68rem; border-top: 1px solid #333; padding-top: 6px; }
-  .mock-note { margin: 20px 0 0; font-size: .8rem; color: var(--mute); }
-  @media (max-width: 1000px) { .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how-head { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .how-steps { grid-template-columns: 1fr; } }
 
   /* loop */
   .loop-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
