@@ -49,7 +49,7 @@ const getBack = [
 ];
 
 // Member referral credit (Henry, Dec 13 2026; Referral credit model tab of the Flywheel pro forma).
-// 15% of the smaller of the two firms' monthly fees, paid as a credit on the referrer's own dues while the
+// 15% of the smaller of what the two firms actually pay each month (intro rates count; Henry, Dec 13), paid as a credit on the referrer's own dues while the
 // referred firm stays paid up, capped at the referrer's own fee. The founding three are not in the program.
 const REF_RATE = 0.15;
 const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -63,7 +63,7 @@ const freeAt = Math.ceil(1 / REF_RATE);
 const refSteps = [
   { t: 'Send us an integrator', p: 'Any firm in a market other than yours. We check the territory is open and do the selling.' },
   { t: 'They join', p: 'Your credit starts with their first paid month.' },
-  { t: 'Your dues go down', p: `You get ${REF_RATE * 100}% of the smaller of your two monthly fees off your own bill, every month they stay a member.` },
+  { t: 'Your dues go down', p: `You get ${REF_RATE * 100}% of the smaller of what you each pay a month off your own bill, every month they stay a member.` },
 ];
 
 const faqs: Faq[] = [
@@ -71,7 +71,7 @@ const faqs: Faq[] = [
   { q: 'How long is the commitment?', a: 'We’re still setting the first term. We’ll tell you before you sign, and it’s month to month after that.' },
   { q: 'What’s my territory?', a: 'A 25-mile circle around your shop. We turn away every other integrator inside it while you’re a member.' },
   { q: 'Why does one integrator per market cost more?', a: 'Because it costs us sales. Agencies happily sell to the shop across town. We don’t, and we say so.' },
-  { q: 'How does the referral credit work?', a: `Each firm you refer takes ${REF_RATE * 100}% of the smaller of your two monthly fees off your own dues, every month they stay paid up. Refer about ${freeAt} firms on your tier and your membership is free. The credit stops at your own fee, so it never turns into a payout.` },
+  { q: 'How does the referral credit work?', a: `Each firm you refer takes ${REF_RATE * 100}% of the smaller of what you each pay a month off your own dues, every month they stay paid up. Refer about ${freeAt} firms on your tier and your membership is free. The credit stops at your own fee, so it never turns into a payout.` },
   { q: 'Will you change my website?', a: 'Not as part of the subscription. Each Friday brief sends you the fixes to make yourself. As a one-off Flywheel Consulting project, we can rebuild your site so those fixes go in automatically.' },
 ];
 
@@ -151,7 +151,7 @@ const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name
         <thead><tr><th scope="col">Your plan</th><th scope="col">Their plan</th><th scope="col">Your monthly credit</th></tr></thead>
         <tbody>{refExamples.map((e) => <tr><td>{e.you}</td><td>{e.them}</td><td>{usd(e.credit)}</td></tr>)}</tbody>
       </table>
-      <p class="fine">The credit comes off your own bill and stops at your own fee. It ends when the firm you referred stops paying. The three founding firms are not part of the program.</p>
+      <p class="fine">The credit is based on what each firm actually pays. It comes off your own bill and stops at your own fee. It ends when the firm you referred stops paying. The three founding firms are not part of the program.</p>
     </div>
   </section>
 
