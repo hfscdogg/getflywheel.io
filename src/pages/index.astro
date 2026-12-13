@@ -100,7 +100,7 @@ const faqs: Faq[] = [
           <p class="sub">Marketing built by an integrator, for integrators.</p>
           <p class="lede">Agencies send a monthly deck full of reach and impressions. Not phone calls. <b>Flywheel shows you what came in.</b> Every Friday you see how many people called, filled out a form or searched for you, with one next step for each. Posts come from your own jobs. You approve everything. Your accounts stay in your name.</p>
           <div class="actions">
-            <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Talk to Henry (hero)">Talk to Henry</a>
+            <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Apply to be a founding member (hero)">Apply to be a founding member</a>
             <a class="btn quiet" href="/how-it-works/">See a real brief</a>
           </div>
           <p class="note">No agency. No account manager. An integrator who still runs it every Friday.</p>
@@ -118,38 +118,30 @@ const faqs: Faq[] = [
   <!-- How it works -->
   <section class="band how" id="how">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <div class="how-head">
-        <h2>Your crew snaps.<br />We write.<br /><span class="accent">You tap yes.</span></h2>
-        <p>No new app. No logins to learn. Your techs already take photos on the job. That’s the only thing we ask of them.</p>
-      </div>
-      <ol class="how-steps">
-        <li>
-          <div class="mock">
-            <div class="phone"><span class="to">To: Flywheel</span><span class="shot"></span><span class="bubble">Theater done in Midlothian. Lights up tonight.</span></div>
+      <p class="eyebrow center">How it works</p>
+      <h2 class="how-title">AI works in the kitchen. <span class="accent">You run the front of house.</span></h2>
+      <figure class="kitchen" aria-label="How Flywheel works: your firm sends job photos and numbers to the kitchen, where the Being Found and Storyteller stations prepare the work. You tap yes and posts, site fixes and a Friday brief go out. One member's win sharpens every station.">
+        <div class="k-row">
+          <div class="k-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <h3>Your firm</h3><p>Job photos and numbers</p>
           </div>
-          <p class="who">{how[0].who}</p><h3>{how[0].t}</h3><p>{how[0].p}</p>
-        </li>
-        <li>
-          <div class="mock">
-            <div class="draft"><span class="dhead"><i></i>Draft post</span><span class="shot"></span><span class="cap">Lights up for the first time in this Midlothian theater. Our crew wired it start to finish.</span><span class="line"></span><span class="line short"></span></div>
+          <svg class="k-arrow" viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12h50M42 3l10 9-10 9"/></svg>
+          <div class="k-box k-kitchen">
+            <p class="k-label">The kitchen</p>
+            <span class="k-station">Being Found station</span>
+            <span class="k-station">Storyteller station</span>
           </div>
-          <p class="who">{how[1].who}</p><h3>{how[1].t}</h3><p>{how[1].p}</p>
-        </li>
-        <li>
-          <div class="mock">
-            <div class="approve"><span>1 post ready for your okay</span><span class="btns"><b>Approve</b><em>Edit</em><s>No</s></span></div>
+          <svg class="k-arrow" viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12h50M42 3l10 9-10 9"/></svg>
+          <div class="k-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+            <h3>You tap yes</h3><p>Posts, site fixes, Friday brief</p>
           </div>
-          <p class="who">{how[2].who}</p><h3>{how[2].t}</h3><p>{how[2].p}</p>
-        </li>
-        <li>
-          <div class="mock dark">
-            <div class="brief"><span class="bk">Friday brief</span><strong>Who knocked this week</strong><span class="row">Calls<i style="width:46%"></i></span><span class="row">Forms<i style="width:30%"></i></span><span class="row">Searches<i style="width:64%"></i></span><span class="next">Next step: reply to the two open forms by noon.</span></div>
-          </div>
-          <p class="who">{how[3].who}</p><h3>{how[3].t}</h3><p>{how[3].p}</p>
-        </li>
-      </ol>
-      <p class="mock-note">Example screens. Not real customer data.</p>
+        </div>
+        <svg class="k-loop" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M830 6 C830 70 780 80 500 80 C220 80 170 70 170 14"/><path d="M158 26 L170 6 L182 26"/></svg>
+        <figcaption>One member’s win sharpens every station.</figcaption>
+      </figure>
+      <p class="center"><a class="plain" href="/how-it-works/">See how it works, step by step</a></p>
     </div>
   </section>
 
@@ -270,6 +262,27 @@ const faqs: Faq[] = [
     </div>
   </section>
 
+  <!-- How it started -->
+  <section class="band started">
+    <div class="wrap">
+      <p class="eyebrow">How it started</p>
+      <h2>Started inside one integration firm. <span class="accent">Three firms use it now.</span></h2>
+      <ol class="timeline">
+        <li><p class="when">2002</p><h3>Livewire opens in Richmond, Virginia.</h3></li>
+        <li><p class="when tbd">[Year TBD]</p><h3>Flywheel starts inside Livewire to run its own marketing.</h3></li>
+        <li><p class="when">Oct 2026</p><h3>SoundVision and Partner Technology join as the first member firms.</h3></li>
+        <li class="now"><p class="when">Now</p><h3>New members join, one per market.</h3></li>
+      </ol>
+      <p class="eyebrow mute">The first three firms</p>
+      <!-- Logos load from each firm's own site for this draft. Save copies into public/partners/ before launch. -->
+      <ul class="logos">
+        <li><img src="https://www.getlivewire.com/images/2023/01/logosec.png" alt="Livewire" loading="lazy" /></li>
+        <li><img src="https://www.partnertechnology.net/images/logo/logo-white.png" alt="Partner Technology" loading="lazy" /></li>
+        <li><img src="https://static.wixstatic.com/media/1b270e_77b0795101b544788f98c22cca45fe28~mv2.png/v1/crop/x_0,y_17,w_1080,h_277/fill/w_1080,h_277,al_c,q_90/Untitled%20(16).png" alt="SoundVision" loading="lazy" /></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Pricing -->
   <section class="bone band pricing">
     <div class="wrap">
@@ -297,7 +310,7 @@ const faqs: Faq[] = [
       <h2>Talk to an integrator, not a sales rep.</h2>
       <p class="lede">Bring your last agency report. We’ll show you what your Friday brief would say instead.</p>
       <div class="actions">
-        <a class="btn" href={talkUrl} data-track="cta_click" data-label="Book a call (closing band)">Book a call</a>
+        <a class="btn" href={talkUrl} data-track="cta_click" data-label="Apply to be a founding member (closing band)">Apply to be a founding member</a>
       </div>
     </div>
   </section>
@@ -328,39 +341,37 @@ const faqs: Faq[] = [
 
   /* how */
   .how { border-top: 1px solid var(--rule); }
-  .how-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
-  .how-head p { color: var(--ink-soft); font-size: 1.1rem; margin: 0; }
-  .how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .how-steps h3 { margin-bottom: 8px; }
-  .how-steps p { color: var(--mute); margin: 0; }
-  .how-steps .who { margin-top: 20px; }
-  .mock { aspect-ratio: 1 / 1; background: var(--bone); display: grid; place-items: center; overflow: hidden; font-size: .8rem; }
-  .mock.dark { background: var(--ink); color: var(--white); }
-  .phone { width: 62%; height: 92%; align-self: end; border: 6px solid var(--ink); border-bottom: 0; border-radius: 24px 24px 0 0; background: var(--white); display: flex; flex-direction: column; gap: 8px; padding: 10px; }
-  .phone .to { font-family: var(--mono); font-size: .65rem; text-align: center; color: var(--mute); }
+  .center { text-align: center; }
+  .how-title { text-align: center; max-width: 22ch; margin: 0 auto clamp(32px, 4vw, 56px); }
+  .kitchen { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .k-row { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; }
+  .k-box { background: var(--bone); border-radius: 6px; padding: 28px 20px; flex: 1 1 0; max-width: 300px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .k-box svg { width: 44px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .k-box h3 { margin: 0; }
+  .k-box p { margin: 0; color: var(--mute); }
+  .k-kitchen { background: var(--ink); max-width: 360px; }
+  .k-label { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow) !important; }
+  .k-station { display: block; width: 100%; background: var(--yellow); color: var(--ink); font-family: var(--head); font-weight: 700; padding: 10px 14px; border-radius: 4px; }
+  .k-arrow { width: 48px; height: 24px; flex: 0 0 48px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .k-loop { width: 80%; height: 80px; fill: none; stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .kitchen figcaption { font-family: var(--head); font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.6rem); text-align: center; margin-top: 8px; }
+  .how .plain { display: inline-block; margin-top: 28px; }
+  @media (max-width: 860px) { .k-row { flex-direction: column; } .k-box { max-width: 100%; width: 100%; } .k-arrow { transform: rotate(90deg); } .k-loop { display: none; } }
+
+  /* how it started */
+  .started { border-top: 1px solid var(--rule); }
+  .timeline { list-style: none; margin: clamp(32px, 4vw, 48px) 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--ink); }
+  .timeline li { padding-top: 24px; position: relative; }
+  .timeline li::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  .timeline li.now::before { background: var(--yellow); border: 2px solid var(--ink); }
+  .timeline h3 { font-size: 1.25rem; margin: 0; }
+  .when { font-family: var(--mono); font-size: .85rem; color: var(--amber-deep); margin: 0 0 8px; text-transform: uppercase; }
+  .when.tbd { color: #B42318; }
+  .logos { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .logos li { background: var(--ink); border-radius: 6px; min-height: 120px; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .logos img { max-height: 64px; max-width: 70%; width: auto; height: auto; object-fit: contain; }
+  @media (max-width: 860px) { .timeline, .logos { grid-template-columns: 1fr; } }
   .shot { display: block; background: var(--navy); border-radius: 10px; flex: 1; min-height: 60px; }
-  .phone .bubble { background: var(--yellow); border-radius: 10px; padding: 8px; font-size: .72rem; line-height: 1.3; }
-  .draft { width: 78%; background: var(--white); border: 1px solid var(--rule); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-  .dhead { font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .dhead i { width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); display: inline-block; }
-  .draft .shot { border-radius: 0; min-height: 70px; }
-  .cap { font-size: .7rem; line-height: 1.35; }
-  .line { height: 4px; background: var(--rule); }
-  .line.short { width: 60%; }
-  .approve { text-align: center; display: grid; gap: 12px; }
-  .btns { display: flex; gap: 6px; justify-content: center; }
-  .btns b, .btns em, .btns s { font-style: normal; text-decoration: none; padding: 8px 12px; border: 2px solid var(--ink); font-weight: 700; }
-  .btns b { background: var(--ink); color: var(--white); }
-  .btns s { border-color: var(--rule); color: var(--mute); }
-  .brief { width: 82%; display: grid; gap: 8px; }
-  .bk { font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
-  .brief strong { font-family: var(--head); font-size: 1.05rem; line-height: 1.1; }
-  .brief .row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #333; padding-top: 6px; color: #bdbcb7; }
-  .brief .row i { height: 6px; background: var(--yellow); display: block; }
-  .brief .next { font-size: .68rem; border-top: 1px solid #333; padding-top: 6px; }
-  .mock-note { margin: 20px 0 0; font-size: .8rem; color: var(--mute); }
-  @media (max-width: 1000px) { .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how-head { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .how-steps { grid-template-columns: 1fr; } }
 
   /* loop */
   .loop-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
