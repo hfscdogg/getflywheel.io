@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
-const open = SITE.seats.total - SITE.seats.committed;
 const seats = ['Marketing', 'Outbound', 'Support', 'System Designer', 'Not sure yet'];
 const next = [
   'You apply. It takes about five minutes.',
@@ -10,13 +9,13 @@ const next = [
   'You fill in the business brief and onboarding starts.',
 ];
 ---
-<Base title="Apply for a founding seat" description="Apply for one of the last founding seats in the Flywheel network: AI staff for your integration firm, 12 months as the only member in your metro and lifetime pricing." crumbs={[{ name: 'Apply', url: '/apply/' }]} cta={false}>
+<Base title="Apply to join Flywheel" description="Apply to join the Flywheel network: AI staff for your integration firm and one member per market." crumbs={[{ name: 'Apply', url: '/apply/' }]} cta={false}>
   <section class="band">
     <div class="wrap grid">
       <div>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Apply</span></nav>
-        <h1>Apply for a founding seat.</h1>
-        <p class="lede">{open} of {SITE.seats.total} founding seats are still open. Tell us about your firm.</p>
+        <h1>Apply to join.</h1>
+        <p class="lede">The three founding firms are set. New members join one per market. Tell us about your firm.</p>
         <h2 class="h3">What happens next</h2>
         <ol class="next">{next.map((n) => <li>{n}</li>)}</ol>
       </div>
@@ -54,7 +53,7 @@ const next = [
     e.preventDefault();
     var f = new FormData(this), lines = [];
     f.forEach(function (v, k) { if (v) lines.push(k.replace(/_/g, ' ') + ': ' + v); });
-    location.href = 'mailto:' + this.action.replace('mailto:', '') + '?subject=' + encodeURIComponent('Founding seat application: ' + (f.get('firm') || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
+    location.href = 'mailto:' + this.action.replace('mailto:', '') + '?subject=' + encodeURIComponent('Membership application: ' + (f.get('firm') || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
   });
 </script>
 

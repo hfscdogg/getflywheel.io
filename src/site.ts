@@ -8,8 +8,9 @@ export const SITE = {
   pressEmail: 'press@getflywheel.io',
   location: 'Richmond, Virginia',
   applyUrl: '/apply/',
-  // Founding window: three of five committed (partner deck, Aug 2026). Update as seats close.
-  seats: { total: 5, committed: 3 },
+  // Founding Three (Henry, Dec 13 2026): Livewire plus two partner firms. No open founding seats;
+  // every other firm joins as a member through the referral program.
+  seats: { total: 3, committed: 3 },
   // Left empty until a GA4 property exists for getflywheel.io; the first-party journey events still fire.
   ga4: '',
   nav: [

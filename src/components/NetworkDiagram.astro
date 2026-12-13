@@ -1,13 +1,13 @@
 ---
-// The model in one picture, from the deck's "The model" slide: five firms around the wheel, each keeping its
+// The model in one picture, from the deck's "The model" slide: firms around the wheel (three founding, the rest members), each keeping its
 // records in its own warehouse. Patterns go in to the network and better agents come back out.
 const C = 400;
 const firms = [
   { name: 'Livewire', note: 'Client zero', state: 'lit' },
   { name: 'Founding firm', note: 'Committed', state: 'taken' },
   { name: 'Founding firm', note: 'Committed', state: 'taken' },
-  { name: 'Seat four', note: 'Open', state: 'open' },
-  { name: 'Seat five', note: 'Open', state: 'open' },
+  { name: 'Member firm', note: 'Open', state: 'open' },
+  { name: 'Member firm', note: 'Open', state: 'open' },
 ].map((f, i) => {
   const a = ((-90 + i * 72) * Math.PI) / 180;
   const at = (r: number) => ({ x: C + r * Math.cos(a), y: C + r * Math.sin(a) });
@@ -17,7 +17,7 @@ const firms = [
 <figure class="net">
   <svg viewBox="0 0 800 800" role="img" aria-labelledby="net-title net-desc">
     <title id="net-title">How the Flywheel network works</title>
-    <desc id="net-desc">Five member firms sit around the Flywheel wheel. Each firm keeps its records in its own warehouse. Patterns, playbooks and benchmarks go to the network, and better agents come back to every firm.</desc>
+    <desc id="net-desc">Member firms sit around the Flywheel wheel. Each firm keeps its records in its own warehouse. Patterns, playbooks and benchmarks go to the network, and better agents come back to every firm.</desc>
     <defs>
       <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#495e7d" /></marker>
     </defs>
@@ -29,12 +29,12 @@ const firms = [
       <g transform={`translate(${f.box.x - 110} ${f.box.y - 52})`}>
         <rect width="220" height="104" rx="2" fill={f.state === 'lit' ? '#f5d500' : f.state === 'open' ? 'none' : '#fbfaf7'} stroke={f.state === 'open' ? '#8f897b' : '#1e1e1e'} stroke-width="1.5" stroke-dasharray={f.state === 'open' ? '5 5' : undefined} />
         <text x="16" y="44" class:list={['firm', { dim: f.state === 'open' }]}>{f.name}</text>
-        <text x="16" y="76" class="note">{f.state === 'open' ? 'Open founding seat' : 'Records stay here'}</text>
+        <text x="16" y="76" class="note">{f.state === 'open' ? 'Open to new members' : 'Records stay here'}</text>
       </g>
     ))}
   </svg>
   <ol class="list" aria-hidden="true">
-    {firms.map((f) => <li class={f.state}><b>{f.name}</b><span>{f.state === 'open' ? 'Open founding seat' : 'Records stay in its own warehouse'}</span></li>)}
+    {firms.map((f) => <li class={f.state}><b>{f.name}</b><span>{f.state === 'open' ? 'Open to new members' : 'Records stay in its own warehouse'}</span></li>)}
   </ol>
   <figcaption>Patterns go in to the network and better agents come back out. Customer records never leave a member’s own warehouse.</figcaption>
 </figure>
