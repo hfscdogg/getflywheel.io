@@ -119,27 +119,25 @@ const faqs: Faq[] = [
   <section class="band how" id="how">
     <div class="wrap">
       <p class="eyebrow center">How it works</p>
-      <h2 class="how-title">AI works in the kitchen. <span class="accent">You run the front of house.</span></h2>
-      <figure class="kitchen" aria-label="How Flywheel works: your firm sends job photos and numbers to the kitchen, where the Being Found and Storyteller stations prepare the work. You tap yes and posts, site fixes and a Friday brief go out. One member's win sharpens every station.">
-        <div class="k-row">
-          <div class="k-box">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-            <h3>Your firm</h3><p>Job photos and numbers</p>
-          </div>
-          <svg class="k-arrow" viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12h50M42 3l10 9-10 9"/></svg>
-          <div class="k-box k-kitchen">
-            <p class="k-label">The kitchen</p>
-            <span class="k-station">Being Found station</span>
-            <span class="k-station">Storyteller station</span>
-          </div>
-          <svg class="k-arrow" viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12h50M42 3l10 9-10 9"/></svg>
-          <div class="k-box">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
-            <h3>You tap yes</h3><p>Posts, site fixes, Friday brief</p>
-          </div>
-        </div>
-        <svg class="k-loop" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M830 6 C830 70 780 80 500 80 C220 80 170 70 170 14"/><path d="M158 26 L170 6 L182 26"/></svg>
-        <figcaption>One member’s win sharpens every station.</figcaption>
+      <h2 class="how-title">One member’s fix reaches every member.</h2>
+      <figure class="onefix" aria-label="How Flywheel works: one member finds a fix, we build it into the shared kitchen, and every member gets it.">
+        <ol class="beats">
+          <li>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="56" fill="#FFC600" stroke="#121212" stroke-width="3"/><path d="M100 70v6M100 124v6M70 100h6M124 100h6" stroke="#121212" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="14" fill="#121212"/></svg>
+            <h3>One member finds a fix</h3>
+          </li>
+          <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h58M50 3l10 9-10 9"/></svg></li>
+          <li>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 36l55 32v64l-55 32-55-32V68z" fill="#121212"/><circle cx="100" cy="100" r="18" fill="#FFC600"/></svg>
+            <h3>We build it into the kitchen</h3>
+          </li>
+          <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h58M50 3l10 9-10 9"/></svg></li>
+          <li>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="#FFC600" stroke="#121212" stroke-width="3"><circle cx="100" cy="40" r="22"/><circle cx="157" cy="82" r="22"/><circle cx="135" cy="150" r="22"/><circle cx="65" cy="150" r="22"/><circle cx="43" cy="82" r="22"/></g><circle cx="100" cy="100" r="10" fill="#121212"/></svg>
+            <h3>Every member gets it</h3>
+          </li>
+        </ol>
+        <figcaption>Marketing is chapter one. More chapters to come.</figcaption>
       </figure>
       <p class="center"><a class="plain" href="/how-it-works/">See how it works, step by step</a></p>
     </div>
@@ -269,7 +267,7 @@ const faqs: Faq[] = [
       <h2>Started inside one integration firm. <span class="accent">Three firms use it now.</span></h2>
       <ol class="timeline">
         <li><p class="when">2002</p><h3>Livewire opens in Richmond, Virginia.</h3></li>
-        <li><p class="when tbd">[Year TBD]</p><h3>Flywheel starts inside Livewire to run its own marketing.</h3></li>
+        <li><p class="when">2025</p><h3>Flywheel starts inside Livewire to run its own marketing.</h3></li>
         <li><p class="when">Oct 2026</p><h3>SoundVision and Partner Technology join as the first member firms.</h3></li>
         <li class="now"><p class="when">Now</p><h3>New members join, one per market.</h3></li>
       </ol>
@@ -343,20 +341,16 @@ const faqs: Faq[] = [
   .how { border-top: 1px solid var(--rule); }
   .center { text-align: center; }
   .how-title { text-align: center; max-width: 22ch; margin: 0 auto clamp(32px, 4vw, 56px); }
-  .kitchen { margin: 0; display: flex; flex-direction: column; align-items: center; }
-  .k-row { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; }
-  .k-box { background: var(--bone); border-radius: 6px; padding: 28px 20px; flex: 1 1 0; max-width: 300px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .k-box svg { width: 44px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .k-box h3 { margin: 0; }
-  .k-box p { margin: 0; color: var(--mute); }
-  .k-kitchen { background: var(--ink); max-width: 360px; }
-  .k-label { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow) !important; }
-  .k-station { display: block; width: 100%; background: var(--yellow); color: var(--ink); font-family: var(--head); font-weight: 700; padding: 10px 14px; border-radius: 4px; }
-  .k-arrow { width: 48px; height: 24px; flex: 0 0 48px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .k-loop { width: 80%; height: 80px; fill: none; stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .kitchen figcaption { font-family: var(--head); font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.6rem); text-align: center; margin-top: 8px; }
+  .onefix { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+  .beats { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; justify-content: center; gap: 24px; width: 100%; }
+  .beats li { flex: 1 1 0; max-width: 300px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .beats li svg { width: 160px; height: 160px; }
+  .beats h3 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.7rem); }
+  .beats .arrow { flex: 0 0 56px; padding-top: 68px; }
+  .beats .arrow svg { width: 56px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .onefix figcaption { font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-deep); text-align: center; }
   .how .plain { display: inline-block; margin-top: 28px; }
-  @media (max-width: 860px) { .k-row { flex-direction: column; } .k-box { max-width: 100%; width: 100%; } .k-arrow { transform: rotate(90deg); } .k-loop { display: none; } }
+  @media (max-width: 860px) { .beats { flex-direction: column; align-items: center; } .beats .arrow { padding-top: 0; transform: rotate(90deg); flex-basis: auto; } }
 
   /* how it started */
   .started { border-top: 1px solid var(--rule); }
@@ -366,7 +360,6 @@ const faqs: Faq[] = [
   .timeline li.now::before { background: var(--yellow); border: 2px solid var(--ink); }
   .timeline h3 { font-size: 1.25rem; margin: 0; }
   .when { font-family: var(--mono); font-size: .85rem; color: var(--amber-deep); margin: 0 0 8px; text-transform: uppercase; }
-  .when.tbd { color: #B42318; }
   .logos { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .logos li { background: var(--ink); border-radius: 6px; min-height: 120px; display: flex; align-items: center; justify-content: center; padding: 24px; }
   .logos img { max-height: 64px; max-width: 70%; width: auto; height: auto; object-fit: contain; }
