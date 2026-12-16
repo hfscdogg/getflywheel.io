@@ -16,8 +16,9 @@ interface Props {
   schema?: Record<string, unknown>[];
   noindex?: boolean;
   cta?: boolean;
+  header?: boolean;
 }
-const { title, description, crumbs = [], faqs, schema, noindex = false, cta = true } = Astro.props;
+const { title, description, crumbs = [], faqs, schema, noindex = false, cta = true, header = true } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const fullTitle = path === '/' ? title : `${title} | Flywheel`;
@@ -52,7 +53,7 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  {header && <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><img src="/brand/flywheel-horizontal-color.svg" alt="Flywheel" width="97" height="40" /></a>
       <button class="menu-toggle" aria-controls="nav" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
@@ -61,7 +62,7 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
         <a class="btn primary" href={SITE.applyUrl} data-track="cta_click" data-label="Talk to Henry (header)">Talk to Henry</a>
       </nav>
     </div>
-  </header>
+  </header>}
   <main id="main">
     <slot />
   </main>
@@ -71,7 +72,7 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
       <div class="cols">
         <div>
           <a class="brand" href="/"><img src="/brand/flywheel-horizontal-color.svg" alt="Flywheel" width="88" height="36" /></a>
-          <p class="motto">Marketing built by an integrator, for integrators. One integrator per market. Built in Richmond, Virginia, inside Livewire.</p>
+          <p class="motto">A member community of custom integrators. Open to any integrator, with an optional market lock. Built in Richmond, Virginia, inside Livewire.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -85,7 +86,7 @@ const ld = graph({ canonical, title: fullTitle, description, image, crumbs, faqs
           <h4>Company</h4>
           <ul>
             <li><a href="/about/">About</a></li>
-            <li><a href="/#faq">Questions</a></li>
+            <li><a href="/how-it-works/">Questions</a></li>
           </ul>
         </div>
         <div>

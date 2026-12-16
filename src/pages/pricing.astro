@@ -1,7 +1,6 @@
 ---
-// Pricing, MVP draft (Dec 2026): one subscription priced by territory, one integrator per market.
-// Source: Henry's pricing draft for pilot firms (Dec 5). The first term is still Henry's open call,
-// so the page doesn't name one. No margins or agency price comparisons on the public page.
+// Pricing (Dec 16 2026): one $799 membership for every member, plus an optional market lock priced by metro size.
+// Source: Henry's Paper v2 site draft and the Flywheel pro forma. No margins or agency price comparisons on the public page.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FaqList from '../components/FaqList.astro';
@@ -10,103 +9,123 @@ import type { Faq } from '../schema';
 
 const talkUrl = '/apply/';
 
-const tiers = [
-  { name: 'Small metro', who: 'Under 500,000 people', price: 1495 },
-  { name: 'Most metros', who: 'The middle of the map', price: 1995, featured: true },
-  { name: 'Top 25 metros', who: 'The 25 largest US metros', price: 2995 },
+// $799 membership for every member (Henry, Dec 16 2026: "Let's assume $799 and update all documentation around that").
+// The market lock is optional and priced by metro size, added on top (Paper v2 draft, Dec 16).
+const MEMBERSHIP = 799;
+const locks = [
+  { name: 'Small metro', who: 'Under 500,000 people', add: 250 },
+  { name: 'Most metros', who: '500,000 people and up', add: 500, featured: true },
+  { name: 'Top 25 US metros', who: 'The biggest markets', add: 1000, from: true },
 ];
 
 const included = [
-  'A plain-English brief every Friday, with real numbers and a next step for each',
-  'Posts drafted from your crew’s job photos, for you to approve',
-  'Fixes for your website and Google profile, with the exact words to use',
-  'Lessons from members in other markets',
-  'No other integrator within 25 miles while you’re a member',
+  'Your market score: where you stand against the leading local firms, from public data',
+  'The Friday TL;DR: a short read in plain English, with one next step',
+  'Posts drafted from your own jobs, for you to approve',
+  'Every review and comment answered in your voice within 24 hours',
+  'Site and Google profile fixes, with the exact words to use',
+  'Your peer group of members',
 ];
 
 const notIncluded = [
   { t: 'Running ads', p: 'The brief still reports on ads you already run.' },
   { t: 'Newsletters', p: 'Both may become add-ons once we can show they pay off.' },
-  { t: 'Data warehouse builds', p: 'One-off work through Flywheel Consulting.' },
+  { t: 'Site rebuilds and data warehouse builds', p: 'Separate one-off projects, quoted on their own.' },
 ];
 
 const give = [
   'Logins in week one, the same way you’d give an agency',
   'One person who approves drafts within 2 business days',
   'At least 5 real job photos a week. Your crew can just text them.',
-  'Results shared with the network, with names removed',
+  'Results shared with the members, with names removed',
   'A 15-minute feedback call each quarter',
   'A testimonial after 90 days, if the numbers moved',
   'Referrals to integrators in other cities. Each one that joins takes money off your dues every month.',
-  'Keep your territory active. After 60 days unpaid or silent, it opens back up.',
+  'If you hold a market lock, keep it active. After 60 days unpaid or silent, the lock opens back up.',
 ];
 
 const getBack = [
-  'No other integrator within 25 miles while you’re a member',
+  'With a market lock, no other member in your metro while you hold it',
   'A brief every Friday. If we miss two in a row, you can leave with no fee.',
-  'Your price is locked for the term',
+  'Month to month. Stay because it works.',
   'You own everything we make. Your website stays yours: we recommend, you decide.',
 ];
 
 // Member referral credit (Henry, Dec 13 2026; Referral credit model tab of the Flywheel pro forma).
-// 15% of the smaller of what the two firms actually pay each month (intro rates count; Henry, Dec 13), paid as a credit on the referrer's own dues while the
-// referred firm stays paid up, capped at the referrer's own fee. The founding three are not in the program.
+// 15% of the smaller of what the two firms actually pay each month, market lock included, paid as a credit on the
+// referrer's own dues while the referred firm stays paid up, capped at the referrer's own fee. The founding three are not in the program.
 const REF_RATE = 0.15;
 const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-const [small, most, top] = tiers.map((t) => t.price);
+const bill = { member: MEMBERSHIP, small: MEMBERSHIP + 250, most: MEMBERSHIP + 500, top: MEMBERSHIP + 1000 };
 const refExamples = [
-  { you: 'Most metros', them: 'Most metros', credit: REF_RATE * Math.min(most, most) },
-  { you: 'Most metros', them: 'Small metro', credit: REF_RATE * Math.min(most, small) },
-  { you: 'Small metro', them: 'Top 25 metro', credit: REF_RATE * Math.min(small, top) },
+  { you: 'Membership', them: 'Membership', credit: REF_RATE * Math.min(bill.member, bill.member) },
+  { you: 'Lock, most metros', them: 'Lock, most metros', credit: REF_RATE * Math.min(bill.most, bill.most) },
+  { you: 'Lock, small metro', them: 'Lock, top 25 metro', credit: REF_RATE * Math.min(bill.small, bill.top) },
 ];
 const freeAt = Math.ceil(1 / REF_RATE);
 const refSteps = [
-  { t: 'Send us an integrator', p: 'Any firm in a market other than yours. We check the territory is open and do the selling.' },
+  { t: 'Send us an integrator', p: 'Any integrator, as long as another member doesn’t hold the lock on their metro. We do the selling.' },
   { t: 'They join', p: 'Your credit starts with their first paid month.' },
   { t: 'Your dues go down', p: `You get ${REF_RATE * 100}% of the smaller of what you each pay a month off your own bill, every month they stay a member.` },
 ];
 
 const faqs: Faq[] = [
+  { q: 'What does it cost?', a: `${usd(MEMBERSHIP)} a month for everything in the box. A market lock is optional and priced by metro size on top of that.` },
   { q: 'Is there a setup fee?', a: 'No.' },
-  { q: 'How long is the commitment?', a: 'We’re still setting the first term. We’ll tell you before you sign, and it’s month to month after that.' },
-  { q: 'What’s my territory?', a: 'A 25-mile circle around your shop. We turn away every other integrator inside it while you’re a member.' },
-  { q: 'Why does one integrator per market cost more?', a: 'Because it costs us sales. Agencies happily sell to the shop across town. We don’t, and we say so.' },
-  { q: 'How does the referral credit work?', a: `Each firm you refer takes ${REF_RATE * 100}% of the smaller of what you each pay a month off your own dues, every month they stay paid up. Refer about ${freeAt} firms on your tier and your membership is free. The credit stops at your own fee, so it never turns into a payout.` },
-  { q: 'Will you change my website?', a: 'Not as part of the subscription. Each Friday brief sends you the fixes to make yourself. As a one-off Flywheel Consulting project, we can rebuild your site so those fixes go in automatically.' },
+  { q: 'How long is the commitment?', a: 'None. Membership is month to month.' },
+  { q: 'What does a market lock do?', a: 'While you hold it, we turn away every other integrator in your metro. One lock per metro.' },
+  { q: 'Why does the lock cost extra?', a: 'Because it costs us members. Agencies happily sell to the shop across town. With a lock, we don’t, and we say so.' },
+  { q: 'How does the referral credit work?', a: `Each firm you refer takes ${REF_RATE * 100}% of the smaller of what you each pay a month off your own dues, every month they stay paid up. Refer about ${freeAt} members and your ${usd(MEMBERSHIP)} membership is free. The credit stops at your own fee, so it never turns into a payout.` },
+  { q: 'Will you change my website?', a: 'Not as part of the membership. Each Friday brief sends you the fixes to make, with the exact words. As a separate one-off project, we can rebuild your site so you can change it yourself by just asking AI.' },
 ];
 
-const offers = tiers.map((t) => ({
-  '@type': 'Offer', name: `Flywheel, ${t.name}`, description: t.who, price: t.price, priceCurrency: 'USD',
-  priceSpecification: { '@type': 'UnitPriceSpecification', price: t.price, priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+const offers = [
+  { name: 'Flywheel membership', description: 'Everything in the box, month to month', price: MEMBERSHIP },
+  ...locks.map((l) => ({ name: `Flywheel membership with market lock, ${l.name}`, description: l.who, price: MEMBERSHIP + l.add })),
+].map((o) => ({
+  '@type': 'Offer', name: o.name, description: o.description, price: o.price, priceCurrency: 'USD',
+  priceSpecification: { '@type': 'UnitPriceSpecification', price: o.price, priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
   url: new URL('/pricing/', SITE.url).href,
 }));
-const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name: 'Flywheel marketing for integrators', serviceType: 'Marketing subscription for custom integration firms, one integrator per market', provider: { '@id': `${SITE.url}#organization` }, offers }];
+const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name: 'Flywheel membership for integrators', serviceType: 'Marketing membership for custom integration firms', provider: { '@id': `${SITE.url}#organization` }, offers }];
 ---
 <Base
   title="Pricing"
-  description="Flywheel is priced by territory, one integrator per market: $1,495 a month for a small metro, $1,995 for most metros and $2,995 for the top 25 US metros. No setup fee."
+  description="Flywheel membership is $799 a month, month to month, with no setup fee. Want no other member in your metro? Add a market lock: +$250 a month for a small metro, +$500 for most metros, +$1,000 and up for the top 25 US metros."
   crumbs={[{ name: 'Pricing', url: '/pricing/' }]}
   faqs={faqs}
   schema={schema}
   cta={false}
 >
-  <PageHero crumb="Pricing" title="One integrator per market. Priced by territory." lede="Your territory is a 25-mile circle around your shop. While you’re a member, we turn away every other integrator inside it. No setup fee." />
+  <PageHero crumb="Pricing" title="One price to join. Lock your market if you want it." lede="Every member gets everything in the box for $799 a month, month to month. Want no other member in your metro? Add a market lock. It is priced by market size, and while you hold it we turn away every other integrator in your metro." />
 
   <section class="band">
     <div class="wrap">
+      <div class="member">
+        <div>
+          <p class="kicker">Membership</p>
+          <p class="price big"><b>{usd(MEMBERSHIP)}</b>/mo</p>
+          <p class="line"><strong>Everything in the box. Open to any integrator.</strong> Your market score, the Friday TL;DR, posts from your own jobs, review replies and your peer group. Month to month.</p>
+        </div>
+        <a class="btn primary" href={talkUrl} data-track="cta_click" data-label="Apply (membership)">Apply to join</a>
+      </div>
+      <div class="lockhead">
+        <h2>Optional: lock your market</h2>
+        <p class="line">Added to your {usd(MEMBERSHIP)} membership. One lock per metro.</p>
+      </div>
       <div class="plans">
-        {tiers.map((t) => (
+        {locks.map((t) => (
           <article class:list={['plan', { featured: t.featured }]}>
-            <h2>{t.name}</h2>
+            <h3>{t.name}</h3>
             <p class="line">{t.who}</p>
-            <p class="price"><b>${t.price.toLocaleString('en-US')}</b> a month</p>
-            <a class:list={['btn', { primary: t.featured }]} href={talkUrl} data-track="cta_click" data-label={`Talk to Henry (${t.name})`}>Check my territory</a>
+            <p class="price"><b>+{usd(t.add)}</b>{t.from ? '+' : ''}/mo<span class="total">{usd(MEMBERSHIP + t.add)}/mo {t.from ? 'and up ' : ''}in all with membership.</span></p>
+            <a class:list={['btn', { primary: t.featured }]} href={talkUrl} data-track="cta_click" data-label={`Check my metro (${t.name})`}>Check my metro</a>
           </article>
         ))}
       </div>
       <div class="split">
         <div>
-          <h3>Every territory includes</h3>
+          <h3>Every membership includes</h3>
           <ul class="ticks">{included.map((i) => <li>{i}</li>)}</ul>
         </div>
         <div>
@@ -141,7 +160,7 @@ const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name
       <div class="intro">
         <p class="kicker">Member referrals</p>
         <h2 id="ref-title">Bring in a firm. Pay less every month.</h2>
-        <p>Every integrator you send us takes money off your own dues for as long as they stay a member. Refer about {freeAt} firms on your tier and your membership is free.</p>
+        <p>Every integrator you send us takes money off your own dues for as long as they stay a member. Refer about {freeAt} members and your {usd(MEMBERSHIP)} membership is free.</p>
       </div>
       <ol class="refsteps">
         {refSteps.map((s, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.p}</p></li>)}
@@ -151,7 +170,7 @@ const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name
         <thead><tr><th scope="col">Your plan</th><th scope="col">Their plan</th><th scope="col">Your monthly credit</th></tr></thead>
         <tbody>{refExamples.map((e) => <tr><td>{e.you}</td><td>{e.them}</td><td>{usd(e.credit)}</td></tr>)}</tbody>
       </table>
-      <p class="fine">The credit is based on what each firm actually pays. It comes off your own bill and stops at your own fee. It ends when the firm you referred stops paying. The three founding firms are not part of the program.</p>
+      <p class="fine">The credit is 15% of the smaller of the two monthly bills, market lock included. It comes off your own bill and stops at your own fee. It ends when the firm you referred stops paying. The three founding firms are not part of the program.</p>
     </div>
   </section>
 
@@ -162,7 +181,14 @@ const schema = [{ '@type': 'Service', '@id': `${SITE.url}pricing/#service`, name
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
   .plan { display: flex; flex-direction: column; padding: 32px 28px; background: var(--white); border: 1px solid var(--rule); border-radius: 2px; }
   .plan.featured { border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--yellow); }
-  .plan h2 { font-size: 2rem; }
+  .plan h3 { font-size: 2rem; }
+  .member { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; padding: 36px 32px; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--yellow); margin-bottom: clamp(48px, 6vw, 72px); }
+  .member .line { max-width: 60ch; }
+  .member .price { border: 0; padding: 0; margin: 4px 0 12px; }
+  .price.big b { font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: 1; }
+  .lockhead { margin-bottom: 24px; }
+  .lockhead h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .total { display: block; margin-top: 8px; font-size: 0.95rem; color: var(--ink-soft); }
   .line { margin: 8px 0 0; color: var(--ink-soft); }
   .price { margin: 24px 0 28px; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--mute); font-variant-numeric: tabular-nums; flex: 1; }
   .price b { font-family: var(--head); font-size: 2.75rem; color: var(--ink); margin-right: 4px; }
