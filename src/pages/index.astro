@@ -27,5 +27,9 @@ import home from '../v2/home.html?raw';
   @media (max-width: 760px) {
     .v2-navlink { display: none !important; }
     .v2-nav { padding-block: 16px !important; }
+    /* steps stack on phones, so the sideways arrows between them go */
+    .v2 svg[viewBox="0 0 64 200"] { display: none !important; }
+    /* the "When / Where it went" header row reads oddly once rows stack */
+    .v2 [style*="flex-direction:column"][style*="border-top-width:2px"] > .v2-row:first-child { display: none !important; }
   }
 </style>
